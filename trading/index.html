@@ -132,13 +132,13 @@
         <em>Information-Diffusion-Lag</em> — a rule-based event strategy that exploits a simple asymmetry:
         when a <strong>Polymarket</strong> prediction market snaps on a catalyst (say, an earnings beat),
         the mapped stock often re-prices <em>more slowly</em>. The policy is optimized with the
-        <em>Cross-Entropy Method</em>, validated purely out-of-sample with walk-forward folds, sized with
+        <em>Cross-Entropy Method</em>, validated on a leakage-safe held-out test window, sized with
         half-Kelly, and it runs hourly against a real IBKR paper account.
       </p>
       <div class="tags">
         <span class="tag">Python · asyncio</span>
         <span class="tag">Cross-Entropy Method</span>
-        <span class="tag">Walk-forward validation</span>
+        <span class="tag">Leakage-safe test</span>
         <span class="tag">Half-Kelly sizing</span>
         <span class="tag">Interactive Brokers</span>
         <span class="tag">PostgreSQL</span>
@@ -146,16 +146,19 @@
         <span class="tag">FastAPI dashboard</span>
       </div>
 
-      <!-- KPI strip (real walk-forward OOS results) -->
+      <!-- KPI strip — real leakage-safe test results (T1+T3, Jan–May 2026) -->
       <div class="kpis">
-        <div class="kpi"><div class="k">OOS return</div><div class="v up">+59.5%</div><div class="s">5 walk-forward folds</div></div>
-        <div class="kpi"><div class="k">Benchmark</div><div class="v">+34.1%</div><div class="s">passive SPY</div></div>
-        <div class="kpi"><div class="k">Excess</div><div class="v up">+25.5%</div><div class="s">3 / 5 folds positive</div></div>
-        <div class="kpi"><div class="k">Worst DD</div><div class="v">−10.5%</div><div class="s">out-of-sample</div></div>
-        <div class="kpi"><div class="k">OOS trades</div><div class="v">331</div><div class="s">fully net of costs</div></div>
-        <div class="kpi"><div class="k">Live equity</div><div class="v">$252k</div><div class="s">8 open positions</div></div>
+        <div class="kpi"><div class="k">Test return · SPY</div><div class="v up">+14.43%</div><div class="s">vs SPY B&amp;H +9.83%</div></div>
+        <div class="kpi"><div class="k">Test return · QQQ</div><div class="v up">+20.39%</div><div class="s">vs QQQ B&amp;H +18.97%</div></div>
+        <div class="kpi"><div class="k">Excess</div><div class="v up">+4.60 / +1.42 pp</div><div class="s">SPY / QQQ</div></div>
+        <div class="kpi"><div class="k">Sharpe</div><div class="v">2.53 / 2.81</div><div class="s">vs 1.82 / 2.51</div></div>
+        <div class="kpi"><div class="k">Max drawdown</div><div class="v">−5.68 / −6.59%</div><div class="s">SPY / QQQ</div></div>
+        <div class="kpi"><div class="k">Test trades</div><div class="v">130</div><div class="s">65 per universe · net of costs</div></div>
       </div>
-      <p class="caption">Walk-forward out-of-sample results for the live policy (<span class="num">T1+T2+T3+T4</span> / SPY). Every number is measured on data the optimizer never trained on.</p>
+      <p class="caption">Terminal, leakage-safe <b>test-window</b> results (Jan–May 2026) for the selected <span class="num">T1+T3</span> policy, optimized independently against SPY and QQQ. 687 test / 430 train candidates; win rate 61.5% / 63.1%. All returns net of IB commissions, SEC fees, and 5&nbsp;bp slippage. &mdash; <a href="strategy.html" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600;text-decoration:none">Read the full strategy report&nbsp;↗</a></p>
+      <div class="feat-acts" style="margin-top:20px">
+        <a href="strategy.html" class="btn primary" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:11px;font-weight:600;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 24px -9px rgba(109,94,252,.6)"><i data-lucide="presentation" style="width:16px;height:16px"></i> Full strategy report (9 panels)</a>
+      </div>
     </header>
 
     <!-- WHAT WE BUILT -->
@@ -178,16 +181,16 @@
       </div>
       <div class="card">
         <h3><span class="ic"><i data-lucide="shield-check" style="width:16px;height:16px"></i></span>Honest validation</h3>
-        <p><span class="term">Walk-forward</span>: each fold fits on all history up to a cutoff and is tested only on the next unseen window — so reported returns are genuinely out-of-sample, never curve-fit.</p>
-        <p><span class="term">Half-Kelly</span> sizing scales each position by the strategy's realized win-rate and payoff ratio (clamped 3–15%), re-estimated live from the trade history each tick.</p>
+        <p><span class="term">Leakage-safe split</span>: every candidate is built point-in-time, only after a live event clears the oracle gate. Price and probability paths are clipped at each evaluation boundary, and the reported numbers come from a held-out test window (687 test vs 430 train) the optimizer never saw.</p>
+        <p><span class="term">Half-Kelly</span> sizing (T3) scales each position by the rolling empirical win-rate and payoff ratio, using a fractional Kelly multiplier to limit variance.</p>
       </div>
     </div>
 
     <!-- TIERS -->
     <div class="sec">
       <div class="kick">The stack</div>
-      <h2>Four tiers, stacked — T1 · T2 · T3 · T4</h2>
-      <p>The live configuration (<span class="num">T1+T2+T3+T4</span>) layers every guardrail on top of the base policy.</p>
+      <h2>Four tiers — and why T1+T3 was selected</h2>
+      <p>Each tier is an optional guardrail on the base policy. Across the full comparison, <span class="num">T1+T3</span> was the only configuration that beat <em>both</em> matched benchmarks (SPY and QQQ) and carried the strongest combined Sharpe — so it's the selected policy. The four tiers:</p>
     </div>
     <div class="tiers">
       <div class="tier"><div class="b">T1</div><div class="t">Friction penalty</div><div class="x">A realized transaction-cost penalty inside the CEM fitness, so policies that only look good before costs get rejected.</div></div>
