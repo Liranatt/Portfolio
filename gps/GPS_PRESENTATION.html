@@ -13,8 +13,8 @@
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
-            --dark: #0f172a;
-            --dark-light: #1e293b;
+            --dark: #eef1f6;
+            --dark-light: #ffffff;
             --gray: #64748b;
         }
 
@@ -27,7 +27,7 @@
         body {
             font-family: 'Inter', sans-serif;
             background: var(--dark);
-            color: #e2e8f0;
+            color: #0f172a;
             min-height: 100dvh;
             overflow: hidden;
         }
@@ -46,11 +46,11 @@
             font-size: 13px;
             color: var(--gray);
             z-index: 1000;
-            background: rgba(15, 23, 42, 0.7);
+            background: rgba(255, 255, 255, 0.82);
             padding: 5px 12px;
             border-radius: 20px;
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(15, 23, 42, 0.07);
         }
 
         /* Slides */
@@ -93,7 +93,7 @@
         .slide-header {
             font-size: 30px;
             font-weight: 700;
-            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #475569 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -129,7 +129,7 @@
 
         .nav-btn {
             background: rgba(99, 102, 241, 0.15);
-            color: #e2e8f0;
+            color: #0f172a;
             border: 1px solid rgba(99, 102, 241, 0.35);
             padding: 10px 26px;
             border-radius: 50px;
@@ -162,7 +162,7 @@
         /* Cards */
         .card {
             background: var(--dark-light);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(15, 23, 42, 0.06);
             border-radius: 14px;
             padding: 20px;
             transition: all 0.25s ease;
@@ -184,7 +184,7 @@
 
         .card p {
             font-size: 13px;
-            color: #94a3b8;
+            color: #475569;
             margin-top: 6px;
             line-height: 1.5;
         }
@@ -224,8 +224,8 @@
             gap: 12px;
             padding: 12px 0;
             font-size: 16px;
-            color: #cbd5e1;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #334155;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.04);
             line-height: 1.6;
         }
 
@@ -241,7 +241,7 @@
         .title-slide h1 {
             font-size: 58px;
             font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, #e2e8f0 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -272,7 +272,7 @@
 
         .title-slide .authors {
             font-size: 17px;
-            color: #94a3b8;
+            color: #475569;
             position: relative;
             z-index: 1;
         }
@@ -309,9 +309,9 @@
 
         .comparison-table td {
             padding: 12px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
             font-size: 14px;
-            color: #cbd5e1;
+            color: #334155;
             background: var(--dark-light);
         }
 
@@ -331,7 +331,7 @@
             margin: 10px 0;
             font-size: 14px;
             border-radius: 0 8px 8px 0;
-            color: #e2e8f0;
+            color: #0f172a;
         }
 
         .tech-detail strong {
@@ -362,8 +362,8 @@
             max-height: 350px;
             object-fit: contain;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
         }
 
         .figure-caption {
@@ -385,7 +385,7 @@
             aspect-ratio: 4/3;
             border-radius: 10px;
             overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(15, 23, 42, 0.1);
             transition: all 0.3s ease;
         }
 
@@ -405,7 +405,7 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            background: linear-gradient(transparent, rgba(15, 23, 42, 0.55));
             padding: 18px 10px 8px;
             font-size: 13px;
             font-weight: 600;
@@ -433,7 +433,7 @@
             border-radius: 8px;
             font-size: 13px;
             font-weight: 500;
-            color: #e2e8f0;
+            color: #0f172a;
             text-align: center;
         }
 
@@ -482,7 +482,7 @@
             padding: 20px;
             background: var(--dark-light);
             border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(15, 23, 42, 0.05);
         }
 
         .stat-item {
@@ -525,7 +525,7 @@
         }
 
         .key-insight-content p {
-            color: #cbd5e1;
+            color: #334155;
             font-size: 14px;
             line-height: 1.5;
         }
@@ -553,7 +553,7 @@
             max-width: 100%;
             max-height: 420px;
             border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.14);
         }
 
         /* Formula box */
@@ -564,7 +564,7 @@
             padding: 16px 20px;
             margin: 12px 0;
             text-align: center;
-            color: #e2e8f0;
+            color: #0f172a;
         }
 
         .formula-box .formula-label {
@@ -584,7 +584,7 @@
 
         .formula-box .formula-explanation {
             font-size: 13px;
-            color: #94a3b8;
+            color: #475569;
             margin-top: 8px;
             font-family: Inter, sans-serif;
             text-align: left;
@@ -628,8 +628,8 @@
         .stacked-images img {
             width: 100%;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
         }
 
         @media (max-width: 1024px) {
@@ -1008,27 +1008,27 @@
                     <div>
                         <div class="tech-detail">
                             <strong>Scaled Sigmoid (vs Tanh)</strong><br>
-                            <span style="color: #94a3b8;">Maps output to [0,1] via σ(x)×range + min. Tanh has stronger
+                            <span style="color: #475569;">Maps output to [0,1] via σ(x)×range + min. Tanh has stronger
                                 gradients at center but can saturate at boundaries.</span>
                             <span class="why">→ We switched to ScaledSigmoid for stable boundary predictions.</span>
                         </div>
                         <div class="tech-detail">
                             <strong>LayerNorm (vs BatchNorm)</strong><br>
-                            <span style="color: #94a3b8;">Normalizes each sample independently across features.
+                            <span style="color: #475569;">Normalizes each sample independently across features.
                                 BatchNorm uses batch statistics which can be unstable with small batches.</span>
                             <span class="why">→ Consistent behavior during training and inference with batch size
                                 32.</span>
                         </div>
                         <div class="tech-detail">
                             <strong>Dropout 30%</strong><br>
-                            <span style="color: #94a3b8;">Randomly zeros 30% of neuron outputs during training,
+                            <span style="color: #475569;">Randomly zeros 30% of neuron outputs during training,
                                 preventing co-adaptation.</span>
                             <span class="why">→ Critical regularization for 3,646 image dataset to prevent
                                 overfitting.</span>
                         </div>
                         <div class="tech-detail">
                             <strong>SiLU Activation</strong><br>
-                            <span style="color: #94a3b8;">SiLU(x) = x × σ(x). Smooth, self-gated, no "dead neuron"
+                            <span style="color: #475569;">SiLU(x) = x × σ(x). Smooth, self-gated, no "dead neuron"
                                 problem like ReLU.</span>
                             <span class="why">→ Better gradient flow for regression tasks.</span>
                         </div>
@@ -1036,26 +1036,26 @@
                     <div>
                         <div class="tech-detail">
                             <strong>Adam Optimizer</strong><br>
-                            <span style="color: #94a3b8;">Adaptive Moment Estimation — combines momentum (moving average
+                            <span style="color: #475569;">Adaptive Moment Estimation — combines momentum (moving average
                                 of gradients) with RMSprop (adaptive learning rates per parameter). Adjusts step size
                                 based on gradient history.</span>
                             <span class="why">→ Faster convergence than SGD, handles sparse gradients well.</span>
                         </div>
                         <div class="tech-detail">
                             <strong>AdamW (= Adam + Decoupled Weight Decay)</strong><br>
-                            <span style="color: #94a3b8;">Standard Adam wrongly couples L2 regularization with gradient
+                            <span style="color: #475569;">Standard Adam wrongly couples L2 regularization with gradient
                                 updates. AdamW decouples weight decay (λ=0.001), applying it directly to weights.</span>
                             <span class="why">→ Proper L2 regularization without dampening learning.</span>
                         </div>
                         <div class="tech-detail">
                             <strong>Haversine Loss</strong><br>
-                            <span style="color: #94a3b8;">Calculates great-circle distance on Earth's surface. MSE
+                            <span style="color: #475569;">Calculates great-circle distance on Earth's surface. MSE
                                 treats lat/lon as flat coordinates.</span>
                             <span class="why">→ Gradients directly minimize physical distance (meters).</span>
                         </div>
                         <div class="tech-detail">
                             <strong>LR Schedule: ReduceLROnPlateau</strong><br>
-                            <span style="color: #94a3b8;">Starts at 0.0004, halves when validation loss plateaus
+                            <span style="color: #475569;">Starts at 0.0004, halves when validation loss plateaus
                                 (patience=3).</span>
                             <span class="why">→ Fast initial learning, fine-grained convergence later.</span>
                         </div>
@@ -1120,9 +1120,9 @@
                     style="display: flex; flex-direction: column; gap: 20px; width: 100%; height: 100%; justify-content: center;">
                     <div style="display: flex; gap: 25px; align-items: stretch; width: 100%; flex: 1;">
                         <img src="./bgumap/final_map.png" alt="Error Heatmap"
-                            style="flex: 0 0 45%; max-height: 280px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); object-fit: cover;">
+                            style="flex: 0 0 45%; max-height: 280px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.15); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16); object-fit: cover;">
                         <div
-                            style="flex: 1; background: var(--dark-light); padding: 25px 30px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; justify-content: center;">
+                            style="flex: 1; background: var(--dark-light); padding: 25px 30px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); display: flex; flex-direction: column; justify-content: center;">
                             <div class="bullet-point" style="margin: 12px 0; font-size: 17px;">
                                 <strong style="color: #10b981;">Green zones:</strong> Unique building facades, open
                                 pathways → &lt;5m error
@@ -1135,7 +1135,7 @@
                     </div>
                     <div style="display: flex; gap: 25px; align-items: stretch; width: 100%; flex: 1;">
                         <img src="./bgumap/final_arrow.png" alt="Prediction Arrows"
-                            style="flex: 0 0 45%; max-height: 280px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); object-fit: cover;">
+                            style="flex: 0 0 45%; max-height: 280px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.15); box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16); object-fit: cover;">
                         <div class="key-insight" style="flex: 1; margin: 0; display: flex; align-items: center;">
                             <div class="icon" style="font-size: 28px;">💡</div>
                             <div class="key-insight-content">
@@ -1292,7 +1292,7 @@
             <div
                 style="display: flex; flex-direction: column; align-items: center; margin-top: 25px; position: relative; z-index: 1;">
                 <img src="./WhatsApp Image 2026-01-17 at 23.08.35.jpeg" alt="Hugging Face Demo"
-                    style="max-height: 220px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+                    style="max-height: 220px; border-radius: 12px; box-shadow: 0 10px 30px rgba(15,23,42,0.14);">
                 <a href="https://huggingface.co/spaces/liranatt/GPU_Modell_Liran_and_Tom" target="_blank"
                     class="demo-link">
                     🤗 Open Hugging Face Demo
