@@ -4,689 +4,157 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liran Attar | CS & AI Engineer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    :root {
-      --indigo: #6366f1;
-      --purple: #a855f7;
-      --cyan: #06b6d4;
-      --dark: #09111f;
-      --dark-soft: #0f172a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background-color: var(--dark);
-      color: #f1f5f9;
-    }
-
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      pointer-events: none;
-    }
-
-    .orb-1 {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, transparent 70%);
-      top: -150px;
-      left: -150px;
-      animation: drift1 16s ease-in-out infinite alternate;
-    }
-
-    .orb-2 {
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%);
-      top: 5%;
-      right: -100px;
-      animation: drift2 20s ease-in-out infinite alternate;
-    }
-
-    .orb-3 {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
-      bottom: 10%;
-      left: 35%;
-      animation: drift1 18s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes drift1 {
-      from { transform: translate(0, 0); }
-      to { transform: translate(50px, 35px); }
-    }
-
-    @keyframes drift2 {
-      from { transform: translate(0, 0); }
-      to { transform: translate(-40px, 50px); }
-    }
-
-    .dot-grid {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 38px 38px;
-      pointer-events: none;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 100%);
-    }
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 14px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      background: rgba(9, 17, 31, 0.8);
-      backdrop-filter: blur(16px);
-    }
-
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 100px;
-      font-size: 13px;
-      font-weight: 500;
-      font-family: 'DM Sans', sans-serif;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn-github {
-      background: rgba(99, 102, 241, 0.12);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.25);
-    }
-
-    .nav-btn-github:hover {
-      background: rgba(99, 102, 241, 0.25);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .nav-btn-linkedin {
-      background: rgba(59, 130, 246, 0.12);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.25);
-    }
-
-    .nav-btn-linkedin:hover {
-      background: rgba(59, 130, 246, 0.25);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 24px 100px;
-      overflow: hidden;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: min(680px, 100%);
-    }
-
-    .hero-welcome {
-      font-size: 14px;
-      font-weight: 400;
-      font-style: italic;
-      color: #64748b;
-      margin-bottom: 22px;
-      letter-spacing: 0.5px;
-      animation: fadeUp 0.6s ease both;
-    }
-
-    .hero-name {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(64px, 11vw, 118px);
-      font-weight: 300;
-      font-style: italic;
-      line-height: 0.92;
-      letter-spacing: -3px;
-      color: #f8fafc;
-      margin-bottom: 34px;
-      animation: fadeUp 0.6s ease 0.1s both;
-    }
-
-    .hero-sep {
-      width: 1px;
-      height: 46px;
-      background: linear-gradient(to bottom, rgba(99, 102, 241, 0.7), transparent);
-      margin: 0 auto 34px;
-      animation: fadeUp 0.6s ease 0.2s both;
-    }
-
-    .hero-tagline {
-      font-size: clamp(15px, 2vw, 19px);
-      font-weight: 300;
-      color: #94a3b8;
-      line-height: 1.75;
-      max-width: 560px;
-      margin-bottom: 22px;
-      animation: fadeUp 0.6s ease 0.25s both;
-    }
-
-    .hero-tagline em {
-      font-style: italic;
-      color: #cbd5e1;
-      font-weight: 400;
-    }
-
-    .hero-chips {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 52px;
-      animation: fadeUp 0.6s ease 0.35s both;
-    }
-
-    .chip {
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #64748b;
-      padding: 5px 14px;
-      border-radius: 100px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeUp 0.6s ease 0.45s both;
-    }
-
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
-      min-width: 168px;
-      padding: 13px 28px;
-      border-radius: 100px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: 'DM Sans', sans-serif;
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--indigo), var(--purple));
-      color: #fff;
-      transition: all 0.25s ease;
-      border: 1px solid transparent;
-    }
-
-    .cta-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 36px -8px rgba(99, 102, 241, 0.5);
-      filter: brightness(1.06);
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 36px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      animation: fadeUp 0.6s ease 0.8s both;
-      z-index: 2;
-    }
-
-    .scroll-hint span {
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #334155;
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 36px;
-      background: linear-gradient(to bottom, #334155, transparent);
-      animation: linePulse 2.5s ease-in-out infinite;
-    }
-
-    @keyframes linePulse {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 0.8; }
-    }
-
-    .projects-section {
-      position: relative;
-      padding: 100px 24px 120px;
-    }
-
-    .projects-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
-    }
-
-    .section-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(30px, 4.5vw, 44px);
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: -1px;
-      color: #f1f5f9;
-      margin-bottom: 60px;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 22px;
-      max-width: 1080px;
-      margin: 0 auto;
-      align-items: stretch;
-    }
-
-    .project-card {
-      position: relative;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 20px;
-      padding: 34px 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0;
-      transition: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden;
-    }
-
-    .project-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.8), transparent);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(99, 102, 241, 0.22);
-      box-shadow: 0 28px 55px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 102, 241, 0.08);
-    }
-
-    .project-card:hover::after {
-      opacity: 1;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-      width: 100%;
-      flex-wrap: wrap;
-    }
-
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .icon-indigo {
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.18);
-      color: #818cf8;
-    }
-
-    .icon-cyan {
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.18);
-      color: #22d3ee;
-    }
-
-    .card-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 100px;
-    }
-
-    .badge-green {
-      background: rgba(16, 185, 129, 0.09);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.18);
-    }
-
-    .badge-blue {
-      background: rgba(59, 130, 246, 0.09);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.18);
-    }
-
-    .badge-amber {
-      background: rgba(245, 158, 11, 0.09);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.18);
-    }
-
-    .card-title {
-      font-family: 'Fraunces', serif;
-      font-size: 21px;
-      font-weight: 600;
-      color: #f1f5f9;
-      margin-bottom: 12px;
-      letter-spacing: -0.3px;
-      max-width: 95%;
-    }
-
-    .card-desc {
-      font-size: 14px;
-      line-height: 1.78;
-      color: #94a3b8;
-      margin-bottom: 14px;
-      flex-grow: 1;
-      max-width: 95%;
-    }
-
-    .card-extra {
-      display: none;
-      margin-top: 4px;
-      margin-bottom: 10px;
-      color: #64748b;
-      font-size: 14px;
-      line-height: 1.72;
-      max-width: 95%;
-    }
-
-    .card-extra.open {
-      display: block;
-    }
-
-    .read-more-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      margin: 8px 0 18px;
-      font-size: 13px;
-      font-weight: 600;
-      font-family: 'DM Sans', sans-serif;
-      color: #6366f1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: color 0.15s ease;
-    }
-
-    .read-more-btn:hover {
-      color: #a5b4fc;
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 26px;
-      max-width: 95%;
-    }
-
-    .tag {
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 4px 12px;
-      border-radius: 100px;
-      background: rgba(30, 41, 59, 0.7);
-      color: #94a3b8;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-      width: 100%;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      font-family: 'DM Sans', sans-serif;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      min-width: 150px;
-      flex: 1 1 180px;
-      max-width: 240px;
-    }
-
-    .btn-indigo {
-      background: linear-gradient(135deg, var(--indigo), var(--purple));
-      color: #fff;
-    }
-
-    .btn-indigo:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
-    .btn-cyan {
-      background: rgba(6, 182, 212, 0.1);
-      color: #22d3ee;
-      border: 1px solid rgba(6, 182, 212, 0.18);
-    }
-
-    .btn-cyan:hover {
-      background: rgba(6, 182, 212, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: #94a3b8;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      transform: translateY(-1px);
-    }
-
-    footer {
-      background: rgba(5, 10, 20, 0.9);
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      padding: 44px 24px;
-      text-align: center;
-      font-size: 13px;
-      color: #334155;
-    }
-
-    footer a {
-      color: #6366f1;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 900px) {
-      nav {
-        padding: 12px 18px;
-      }
-
-      .hero {
-        min-height: auto;
-        padding: 120px 20px 80px;
-      }
-
-      .projects-section {
-        padding: 80px 20px 90px;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-card {
-        padding: 28px 22px;
-      }
-    }
-
-    @media (max-width: 680px) {
-      nav {
-        position: sticky;
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 10px 12px;
-      }
-
-      .nav-btn {
-        flex: 1 1 160px;
-        max-width: 220px;
-      }
-
-      .hero-name {
-        letter-spacing: -2px;
-      }
-
-      .hero-tagline {
-        font-size: 15px;
-        line-height: 1.65;
-      }
-
-      .hero-chips {
-        margin-bottom: 36px;
-      }
-
-      .cta-btn {
-        width: 100%;
-        max-width: 320px;
-      }
-
-      .card-title {
-        font-size: 19px;
-      }
-
-      .card-desc,
-      .card-extra {
-        max-width: 100%;
-      }
-
-      .btn {
-        min-width: 100%;
-        max-width: 100%;
-      }
-
-      .scroll-hint {
-        display: none;
-      }
-    }
+    :root{
+      --bg:#eef1f6; --card:#ffffff; --ink:#0f1729; --ink2:#334155; --mut:#7b8698; --faint:#aab4c4;
+      --line:#eceff4; --line2:#e2e7ef;
+      --brand:#6d5efc; --brand2:#8b7bff; --brandsoft:#efedff;
+      --up:#10b981; --down:#f43f5e; --amber:#f59e0b; --sky:#38bdf8;
+      --shadow:0 1px 2px rgba(16,24,40,.05), 0 10px 30px -12px rgba(16,24,40,.14);
+      --font:"Inter","Segoe UI Variable","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --num:"JetBrains Mono","Roboto Mono","IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    }
+    *{box-sizing:border-box; margin:0; padding:0}
+    html,body{margin:0}
+    body{background:var(--bg); color:var(--ink);
+      font:15px/1.6 var(--font); -webkit-font-smoothing:antialiased; font-feature-settings:"kern" 1}
+    .num{font-family:var(--num); font-variant-numeric:tabular-nums}
+    .up{color:var(--up)}
+
+    /* soft brand glows in the background */
+    .glow{position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; opacity:.5}
+    .glow-1{width:560px; height:560px; background:radial-gradient(circle,rgba(109,94,252,.18),transparent 70%); top:-160px; left:-120px}
+    .glow-2{width:460px; height:460px; background:radial-gradient(circle,rgba(56,189,248,.14),transparent 70%); top:2%; right:-120px}
+
+    /* ── nav ── */
+    nav{position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:12px 30px; background:rgba(255,255,255,.82); backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line2)}
+    .brand{display:flex; align-items:center; gap:11px; font-weight:800; font-size:16px; letter-spacing:-.02em}
+    .brand .mk{width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--brand),var(--brand2));
+      display:grid; place-items:center; color:#fff; font-size:15px; box-shadow:0 6px 16px -4px rgba(109,94,252,.5)}
+    .brand small{display:block; font-weight:500; font-size:10.5px; color:var(--mut); letter-spacing:.05em}
+    .nav-r{display:flex; align-items:center; gap:8px}
+    .nav-btn{display:inline-flex; align-items:center; gap:7px; font:600 12.5px/1 var(--font); text-decoration:none;
+      padding:9px 14px; border-radius:9px; border:1px solid var(--line2); background:#fff; color:var(--ink2); transition:.16s}
+    .nav-btn:hover{background:#f8f9fc; border-color:#d6dbe6; transform:translateY(-1px); color:var(--brand)}
+
+    .wrap{max-width:1120px; margin:0 auto; padding:0 26px; position:relative; z-index:1}
+
+    /* ── hero ── */
+    .hero{text-align:center; padding:84px 0 58px}
+    .hi{display:inline-flex; align-items:center; gap:8px; font:700 11px/1 var(--num); letter-spacing:.12em;
+      text-transform:uppercase; color:var(--brand); background:var(--brandsoft); padding:7px 13px; border-radius:20px; margin-bottom:26px}
+    .hero h1{font-size:clamp(44px,8vw,78px); font-weight:800; letter-spacing:-.04em; line-height:.98}
+    .hero .tag{font-size:clamp(15px,2vw,18px); color:var(--ink2); max-width:600px; margin:24px auto 0; line-height:1.7}
+    .hero .tag em{font-style:normal; color:var(--brand); font-weight:600}
+    .chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:30px auto 34px; max-width:640px}
+    .chip{font:600 11.5px/1 var(--font); letter-spacing:.02em; color:var(--ink2); padding:7px 13px; border-radius:20px;
+      border:1px solid var(--line2); background:#fff}
+    .ctas{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .cta{display:inline-flex; align-items:center; gap:8px; min-width:168px; justify-content:center; text-decoration:none;
+      padding:13px 26px; border-radius:11px; font:600 14px/1 var(--font); transition:.2s}
+    .cta.primary{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; box-shadow:0 12px 28px -10px rgba(109,94,252,.6)}
+    .cta.primary:hover{transform:translateY(-2px); filter:brightness(1.05)}
+    .cta.sec{background:#fff; border:1px solid var(--line2); color:var(--ink2)}
+    .cta.sec:hover{transform:translateY(-2px); border-color:#d6dbe6}
+
+    /* ── section title ── */
+    .st{text-align:center; margin:40px 0 26px}
+    .st .k{font:700 11px/1 var(--num); letter-spacing:.14em; text-transform:uppercase; color:var(--mut)}
+    .st h2{font-size:clamp(24px,3.4vw,34px); font-weight:800; letter-spacing:-.02em; margin-top:10px}
+
+    /* ── featured card ── */
+    .feat{background:var(--card); border:1px solid var(--line2); border-radius:20px; box-shadow:var(--shadow);
+      overflow:hidden; margin-bottom:22px; position:relative}
+    .feat::before{content:""; position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--brand),var(--sky))}
+    .feat-in{display:grid; grid-template-columns:1.15fr 1fr; gap:0}
+    @media(max-width:860px){.feat-in{grid-template-columns:1fr}}
+    .feat-l{padding:34px 34px 30px}
+    .feat-top{display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap}
+    .ic-badge{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; flex-shrink:0;
+      background:linear-gradient(135deg,var(--brand),var(--brand2)); box-shadow:0 8px 18px -5px rgba(109,94,252,.55)}
+    .badge{font:700 10.5px/1 var(--num); letter-spacing:.06em; text-transform:uppercase; padding:6px 11px; border-radius:20px}
+    .badge.live{background:#eafaf3; color:#0a8f5f; display:inline-flex; align-items:center; gap:6px}
+    .badge.live .d{width:6px; height:6px; border-radius:50%; background:var(--up); box-shadow:0 0 8px var(--up); animation:pulse 1.8s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .badge.feat-b{background:var(--brandsoft); color:var(--brand)}
+    .feat h3{font-size:23px; font-weight:800; letter-spacing:-.02em; margin-bottom:12px}
+    .feat p{color:var(--ink2); font-size:14.5px; line-height:1.72; margin-bottom:16px}
+    .feat p em{font-style:normal; color:var(--brand); font-weight:600}
+    .feat-tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:22px}
+    .t{font:600 11.5px/1 var(--font); color:var(--ink2); background:#f4f6fa; border:1px solid var(--line); padding:6px 11px; border-radius:20px}
+    .feat-acts{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:7px; text-decoration:none; padding:11px 17px; border-radius:10px;
+      font:600 13px/1 var(--font); transition:.18s}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; box-shadow:0 10px 22px -9px rgba(109,94,252,.6)}
+    .btn.primary:hover{transform:translateY(-2px); filter:brightness(1.05)}
+    .btn.ghost{background:#fff; border:1px solid var(--line2); color:var(--ink2)}
+    .btn.ghost:hover{background:#f8f9fc; transform:translateY(-2px)}
+    /* featured right: stat panel */
+    .feat-r{background:linear-gradient(165deg,#f7f8fc,#eef1f8); border-left:1px solid var(--line); padding:30px 30px;
+      display:flex; flex-direction:column; justify-content:center; gap:14px}
+    @media(max-width:860px){.feat-r{border-left:0; border-top:1px solid var(--line)}}
+    .feat-r .lbl{font:700 10.5px/1 var(--num); letter-spacing:.1em; text-transform:uppercase; color:var(--mut)}
+    .statgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .sbox{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px}
+    .sbox .k{font-size:10.5px; color:var(--mut); font-weight:600; text-transform:uppercase; letter-spacing:.04em}
+    .sbox .v{font:800 22px/1.1 var(--num); letter-spacing:-.02em; margin-top:7px}
+    .sbox .s{font-size:10.5px; color:var(--faint); margin-top:4px}
+
+    /* ── project grid ── */
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .pc{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px 28px; box-shadow:var(--shadow);
+      display:flex; flex-direction:column; transition:.28s cubic-bezier(.4,0,.2,1)}
+    .pc:hover{transform:translateY(-5px); border-color:rgba(109,94,252,.25); box-shadow:0 26px 50px -18px rgba(16,24,40,.28)}
+    .pc-top{display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap}
+    .pc h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-bottom:11px}
+    .pc p{color:var(--ink2); font-size:14px; line-height:1.7; margin-bottom:14px; flex-grow:1}
+    .pc .extra{display:none; color:var(--mut); font-size:13.5px; line-height:1.68; margin-bottom:12px}
+    .pc .extra.open{display:block}
+    .more{background:none; border:0; padding:0; margin:0 0 16px; font:600 13px/1 var(--font); color:var(--brand); cursor:pointer;
+      display:inline-flex; align-items:center; gap:4px}
+    .more:hover{color:var(--brand2)}
+    .pc-tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:20px}
+    .pc-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto}
+    .ic-c{width:42px; height:42px; border-radius:11px; display:grid; place-items:center; flex-shrink:0}
+    .ic-teal{background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.2); color:#0a8f5f}
+    .ic-sky{background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.24); color:#0891b2}
+    .badge.b-blue{background:#eaf2ff; color:#2563eb}
+    .badge.b-amber{background:#fff4e5; color:#b8730c}
+
+    footer{margin-top:66px; border-top:1px solid var(--line2); padding:38px 24px; text-align:center; color:var(--faint); font-size:13px}
+    footer a{color:var(--brand); text-decoration:none}
   </style>
 </head>
 <body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
   <nav>
-    <a href="https://github.com/liranatt" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-github">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.339-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.987 1.029-2.686-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.748-1.025 2.748-1.025.546 1.378.202 2.397.1 2.65.64.699 1.028 1.593 1.028 2.686 0 3.847-2.338 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.336-.012 2.417-.012 2.747 0 .267.18.577.688.479C19.138 20.2 22 16.447 22 12.021 22 6.484 17.523 2 12 2Z"/></svg>
-      GitHub Profile
-    </a>
-    <a href="https://www.linkedin.com/in/liran-attar/" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-linkedin">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 0 1 6 6v5.25A2.75 2.75 0 0 1 19.25 22H4.75A2.75 2.75 0 0 1 2 19.25V8A2.75 2.75 0 0 1 4.75 5.25h14.5A2.75 2.75 0 0 1 22 8Zm-9.25 9.25V10.5a.75.75 0 0 1 1.5 0v6.75a.75.75 0 0 1-1.5 0Zm4.25 0V14a2 2 0 1 1 4 0v3.25a.75.75 0 0 1-1.5 0V14a.5.5 0 0 0-1 0v3.25a.75.75 0 0 1-1.5 0Z"/></svg>
-      LinkedIn Profile
-    </a>
+    <div class="brand"><span class="mk">◆</span><div>Liran Attar<small>CS &amp; AI Engineer</small></div></div>
+    <div class="nav-r">
+      <a href="https://github.com/liranatt" target="_blank" rel="noopener" class="nav-btn"><i data-lucide="github" style="width:15px;height:15px"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/liran-attar/" target="_blank" rel="noopener" class="nav-btn"><i data-lucide="linkedin" style="width:15px;height:15px"></i> LinkedIn</a>
+    </div>
   </nav>
 
-  <section class="hero">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="dot-grid"></div>
-
-    <div class="hero-inner">
-      <p class="hero-welcome">welcome to my corner of the internet</p>
-      <h1 class="hero-name">Liran Attar</h1>
-      <div class="hero-sep"></div>
-
-      <p class="hero-tagline">
-        Final-year CS student at BGU — starting MSc in CS next year (with thesis).<br>
-        I like to take complex math, put it into code,<br>
-        <em>and experiment to see how I can benefit from it.</em>
+  <div class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hi">Welcome to my corner of the internet</span>
+      <h1>Liran Attar</h1>
+      <p class="tag">
+        Final-year CS student at BGU — starting an MSc in CS (with thesis) next year.
+        I like to take complex math, put it into code, <em>and experiment to see how I can benefit from it.</em>
       </p>
-
-      <div class="hero-chips">
+      <div class="chips">
         <span class="chip">C++</span>
         <span class="chip">Deep Learning</span>
         <span class="chip">Machine Learning</span>
@@ -694,180 +162,120 @@
         <span class="chip">AI Agents</span>
         <span class="chip">Concurrent Programming</span>
       </div>
-
-      <div class="hero-ctas">
-        <a href="#projects" class="cta-btn">
-          <i data-lucide="arrow-down" style="width:15px;height:15px;"></i>
-          <span>See my work</span>
-        </a>
-        <a href="mailto:lirattar@gmail.com" class="cta-btn">
-          <i data-lucide="mail" style="width:15px;height:15px;"></i>
-          <span>Say hello</span>
-        </a>
+      <div class="ctas">
+        <a href="#projects" class="cta primary"><i data-lucide="arrow-down" style="width:15px;height:15px"></i> See my work</a>
+        <a href="mailto:lirattar@gmail.com" class="cta sec"><i data-lucide="mail" style="width:15px;height:15px"></i> Say hello</a>
       </div>
-    </div>
+    </section>
 
-    <div class="scroll-hint" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="st">
+        <div class="k">Featured work</div>
+        <h2>Projects</h2>
+      </div>
 
-  <section id="projects" class="projects-section">
-    <div style="max-width:1080px; margin:0 auto; text-align:center; margin-bottom:60px;">
-      <h2 class="section-title">Featured Projects</h2>
-    </div>
-
-    <div class="projects-grid">
-      <!-- Garmin -->
-      <div class="project-card">
-        <div class="card-top">
-          <div class="card-icon icon-indigo">
-            <i data-lucide="activity" style="width:20px;height:20px;"></i>
+      <!-- FEATURED: Quant Trading System (CEM) -->
+      <div class="feat">
+        <div class="feat-in">
+          <div class="feat-l">
+            <div class="feat-top">
+              <div class="ic-badge"><i data-lucide="trending-up" style="width:22px;height:22px"></i></div>
+              <span class="badge live"><span class="d"></span>Live system</span>
+              <span class="badge feat-b">Featured</span>
+            </div>
+            <h3>Quantitative Trading System</h3>
+            <p>
+              <em>Information-Diffusion-Lag</em> — a rule-based event strategy: when a Polymarket prediction market
+              snaps on a catalyst, the mapped stock often re-prices more slowly. The policy is optimized with the
+              <em>Cross-Entropy Method</em>, validated purely out-of-sample with walk-forward folds, sized with
+              half-Kelly, and it runs hourly against a live IBKR paper account — with its own live operations dashboard.
+            </p>
+            <div class="feat-tags">
+              <span class="t">Python</span><span class="t">Cross-Entropy Method</span><span class="t">Walk-forward</span>
+              <span class="t">Half-Kelly</span><span class="t">Interactive Brokers</span><span class="t">PostgreSQL</span><span class="t">FastAPI</span>
+            </div>
+            <div class="feat-acts">
+              <a href="/trading" class="btn primary">Case study &amp; live dashboard <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+              <a href="https://github.com/Liranatt/Information-Diffusion-Lag" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="github" style="width:14px;height:14px"></i> Source</a>
+            </div>
           </div>
-          <span class="card-badge badge-green">Live System</span>
-        </div>
-
-        <h3 class="card-title">Garmin Health Intelligence</h3>
-        <p class="card-desc">
-          I wanted to actually use my own Garmin data — not just look at summaries.
-          So I built a pipeline that computes physiological metrics from scratch:
-          Garth data ingestion &rarr; PostgreSQL &rarr; FastAPI &rarr; GitHub Pages dashboard &rarr; multi-agent interpretation layer.
-        </p>
-
-        <div class="card-extra" id="garmin-extra">
-          The agents are set up so that all the math — HRV baselines, sleep scoring, training load — is computed
-          and validated before any LLM sees it. The agents reason over verified numbers, not raw data.
-          That's the whole idea: keep the math honest.
-        </div>
-
-        <button class="read-more-btn" id="garmin-btn" onclick="toggleCard('garmin')">Read more</button>
-
-        <div class="card-tags">
-          <span class="tag">Python</span>
-          <span class="tag">CrewAI</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">GitHub Pages</span>
-        </div>
-
-        <div class="card-actions">
-          <a href="/garmin" class="btn btn-indigo">
-            Case Study &amp; Demo <i data-lucide="arrow-right" style="width:13px;height:13px;"></i>
-          </a>
-          <a href="https://github.com/Liranatt/garmin-project" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            GitHub Repo <i data-lucide="github" style="width:13px;height:13px;"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Trading System -->
-      <div class="project-card">
-        <div class="card-top">
-          <div class="card-icon icon-cyan" style="background:linear-gradient(135deg,#10b981 0%,#059669 100%);">
-            <i data-lucide="trending-up" style="width:20px;height:20px;"></i>
+          <div class="feat-r">
+            <div class="lbl">Walk-forward · out-of-sample</div>
+            <div class="statgrid">
+              <div class="sbox"><div class="k">OOS return</div><div class="v up">+59.5%</div><div class="s">5 folds</div></div>
+              <div class="sbox"><div class="k">Excess vs SPY</div><div class="v up">+25.5%</div><div class="s">benchmark +34.1%</div></div>
+              <div class="sbox"><div class="k">Worst DD</div><div class="v">−10.5%</div><div class="s">out-of-sample</div></div>
+              <div class="sbox"><div class="k">OOS trades</div><div class="v">331</div><div class="s">net of costs</div></div>
+            </div>
           </div>
-          <span class="card-badge badge-amber">Active Project</span>
-        </div>
-
-        <h3 class="card-title">Quantitative Trading System</h3>
-        <p class="card-desc">
-          A trading system built end to end — the idea, the architecture, the data model, all of it.
-          The Python layer handles IB execution via <code style="font-size:12px;color:#94a3b8;">ib_insync</code>,
-          PostgreSQL persistence, and an async strategy orchestration cycle with per-strategy position isolation
-          and conflict resolution.
-        </p>
-
-        <div class="card-extra" id="algo-extra">
-          The computation-heavy part — scanning for cointegrated pairs using OLS regression and
-          Augmented Dickey-Fuller tests — is a C++ engine compiled and called from Python via pybind11.
-          Strategies: mean reversion and statistical arbitrage on cointegrated pairs.
-          A dry-run mode validates signals without placing orders.
-        </div>
-
-        <button class="read-more-btn" id="algo-btn" onclick="toggleCard('algo')">Read more</button>
-
-        <div class="card-tags">
-          <span class="tag">C++</span>
-          <span class="tag">Python</span>
-          <span class="tag">pybind11</span>
-          <span class="tag">IB Gateway</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">asyncio</span>
-        </div>
-
-        <div class="card-actions">
-          <a href="https://github.com/Liranatt/my_traders" target="_blank" rel="noopener noreferrer" class="btn btn-indigo">
-            GitHub Repo <i data-lucide="github" style="width:13px;height:13px;"></i>
-          </a>
         </div>
       </div>
 
-      <!-- GPS -->
-      <div class="project-card">
-        <div class="card-top">
-          <div class="card-icon icon-cyan">
-            <i data-lucide="map-pin" style="width:20px;height:20px;"></i>
+      <!-- SECONDARY GRID -->
+      <div class="grid">
+        <!-- Garmin -->
+        <div class="pc">
+          <div class="pc-top">
+            <div class="ic-c ic-teal"><i data-lucide="activity" style="width:20px;height:20px"></i></div>
+            <span class="badge live"><span class="d"></span>Live system</span>
           </div>
-          <span class="card-badge badge-blue">Course Project &middot; Deep Learning</span>
+          <h3>Garmin Health Intelligence</h3>
+          <p>I wanted to actually use my own Garmin data — not just look at summaries. So I built a pipeline that computes
+            physiological metrics from scratch: Garth ingestion &rarr; PostgreSQL &rarr; FastAPI &rarr; GitHub Pages dashboard &rarr; a multi-agent interpretation layer.</p>
+          <div class="extra" id="garmin-extra">
+            The agents are set up so that all the math — HRV baselines, sleep scoring, training load — is computed and
+            validated before any LLM sees it. The agents reason over verified numbers, not raw data. That's the whole idea: keep the math honest.
+          </div>
+          <button class="more" id="garmin-btn" onclick="toggleCard('garmin')">Read more</button>
+          <div class="pc-tags">
+            <span class="t">Python</span><span class="t">CrewAI</span><span class="t">PostgreSQL</span><span class="t">FastAPI</span><span class="t">GitHub Pages</span>
+          </div>
+          <div class="pc-acts">
+            <a href="/garmin" class="btn primary">Case study &amp; demo <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
+            <a href="https://github.com/Liranatt/garmin-project" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="github" style="width:13px;height:13px"></i> Repo</a>
+          </div>
         </div>
 
-        <h3 class="card-title">Visual Geo-Localization</h3>
-        <p class="card-desc">
-          Built as the final project for the Deep Learning course at BGU.
-          Given a photo taken somewhere on campus, predict the GPS coordinates —
-          no signal, just the image. Trained an ensemble on a custom 3,646-image dataset
-          with 360&deg; rotational coverage per location.
-        </p>
-
-        <div class="card-extra" id="gps-extra">
-          <strong style="color:#94a3b8;">Architecture:</strong> Ensemble of EfficientNet-B0, ResNet18, and ConvNeXt
-          with transfer learning, treating localization as coordinate regression rather than retrieval.
-          <br><br>
-          <strong style="color:#94a3b8;">Result:</strong> 5.24m mean coordinate error in a GPS-denied environment.
-        </div>
-
-        <button class="read-more-btn" id="gps-btn" onclick="toggleCard('gps')">Read more</button>
-
-        <div class="card-tags">
-          <span class="tag">PyTorch</span>
-          <span class="tag">EfficientNet</span>
-          <span class="tag">ResNet</span>
-          <span class="tag">ConvNeXt</span>
-          <span class="tag">Transfer Learning</span>
-        </div>
-
-        <div class="card-actions">
-          <a href="/gps/GPS_PRESENTATION.html" class="btn btn-indigo">
-            Slides <i data-lucide="monitor" style="width:13px;height:13px;"></i>
-          </a>
-          <a href="https://huggingface.co/spaces/liranatt/GPU_Modell_Liran_and_Tom" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
-            Demo <i data-lucide="rocket" style="width:13px;height:13px;"></i>
-          </a>
-          <a href="/FINAL_GPS_PROJECT%20(3).pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            Paper <i data-lucide="file-text" style="width:13px;height:13px;"></i>
-          </a>
-          <a href="https://github.com/tomimran87/Campus-GPS-Project" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            GitHub Repo <i data-lucide="github" style="width:13px;height:13px;"></i>
-          </a>
+        <!-- GPS -->
+        <div class="pc">
+          <div class="pc-top">
+            <div class="ic-c ic-sky"><i data-lucide="map-pin" style="width:20px;height:20px"></i></div>
+            <span class="badge b-blue">Course project · Deep Learning</span>
+          </div>
+          <h3>Visual Geo-Localization</h3>
+          <p>Final project for the Deep Learning course at BGU. Given a photo taken somewhere on campus, predict the GPS
+            coordinates — no signal, just the image. Trained an ensemble on a custom 3,646-image dataset with 360&deg; rotational coverage per location.</p>
+          <div class="extra" id="gps-extra">
+            <strong style="color:var(--ink2)">Architecture:</strong> ensemble of EfficientNet-B0, ResNet18 and ConvNeXt with transfer
+            learning, treating localization as coordinate regression rather than retrieval.<br><br>
+            <strong style="color:var(--ink2)">Result:</strong> 5.24 m mean coordinate error in a GPS-denied environment.
+          </div>
+          <button class="more" id="gps-btn" onclick="toggleCard('gps')">Read more</button>
+          <div class="pc-tags">
+            <span class="t">PyTorch</span><span class="t">EfficientNet</span><span class="t">ResNet</span><span class="t">ConvNeXt</span><span class="t">Transfer Learning</span>
+          </div>
+          <div class="pc-acts">
+            <a href="/gps/GPS_PRESENTATION.html" class="btn primary">Slides <i data-lucide="monitor" style="width:13px;height:13px"></i></a>
+            <a href="https://huggingface.co/spaces/liranatt/GPU_Modell_Liran_and_Tom" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="rocket" style="width:13px;height:13px"></i> Demo</a>
+            <a href="/FINAL_GPS_PROJECT%20(3).pdf" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="file-text" style="width:13px;height:13px"></i> Paper</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <footer>
-    <span>&copy; 2026 <a href="https://liranattar.dev">Liran Attar</a>. All Rights Reserved.</span>
+    <span>&copy; 2026 <a href="https://liranattar.dev">Liran Attar</a>. All rights reserved.</span>
   </footer>
 
   <script>
-    function toggleCard(id) {
-      var extra = document.getElementById(id + '-extra');
-      var btn = document.getElementById(id + '-btn');
-      var isOpen = extra.classList.contains('open');
-      extra.classList.toggle('open', !isOpen);
-      btn.textContent = isOpen ? 'Read more' : 'Read less';
+    function toggleCard(id){
+      var e=document.getElementById(id+'-extra'), b=document.getElementById(id+'-btn');
+      var open=e.classList.contains('open');
+      e.classList.toggle('open',!open);
+      b.textContent=open?'Read more':'Read less';
     }
-
     lucide.createIcons();
   </script>
 </body>
