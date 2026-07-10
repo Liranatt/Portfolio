@@ -118,7 +118,7 @@
   <nav>
     <a href="/" class="back"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> liranattar.dev</a>
     <div class="nav-r">
-      <a href="dashboard.html" target="_blank" rel="noopener" class="ghost"><i data-lucide="external-link" style="width:14px;height:14px"></i> Dashboard fullscreen</a>
+      <a href="https://dashboard.liranattar.dev" target="_blank" rel="noopener" class="ghost"><i data-lucide="external-link" style="width:14px;height:14px"></i> Open live dashboard</a>
       <a href="https://github.com/Liranatt/Information-Diffusion-Lag" target="_blank" rel="noopener" class="solid"><i data-lucide="github" style="width:14px;height:14px"></i> Source</a>
     </div>
   </nav>
@@ -203,7 +203,7 @@
     <div class="sec">
       <div class="kick">The system, live</div>
       <h2>Live operations dashboard</h2>
-      <p>A read-only FastAPI dashboard runs alongside the trader on a private server, streaming NAV vs. passive, allocation, per-position probability &amp; stock run-up since T0, half-Kelly sizing, real IB commission + slippage, the walk-forward folds, and the tracked-market watchlist. Below is a snapshot of the real thing — all four tabs are interactive.</p>
+      <p>A read-only FastAPI dashboard runs alongside the trader on a private server, streaming NAV vs. passive, allocation, per-position probability &amp; stock run-up since T0, half-Kelly sizing, real IB commission + slippage, the walk-forward folds, and the tracked-market watchlist. Embedded below is the <strong>live dashboard itself</strong>, served straight from <span class="num">dashboard.liranattar.dev</span> — all four tabs are interactive.</p>
     </div>
     <div class="frameWrap">
       <div class="frameBar">
@@ -211,13 +211,13 @@
           <span class="dots"><i style="background:#f43f5e"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span>
           CEM · live paper-trading dashboard
         </div>
-        <span class="snapnote">● snapshot · Jul 9 2026, 18:00 UTC</span>
+        <span class="snapnote" style="color:#10b981">● live · dashboard.liranattar.dev</span>
       </div>
-      <iframe class="dash" src="dashboard.html" title="CEM live paper-trading dashboard" loading="lazy"></iframe>
+      <iframe class="dash" src="https://dashboard.liranattar.dev" title="CEM live paper-trading dashboard" loading="lazy"></iframe>
     </div>
     <p class="caption">
-      This is a live system trading a real IBKR paper account 24/7 — but the account and its database sit on a private server, so what you see here is a faithful snapshot of the live data (captured 9&nbsp;Jul&nbsp;2026) rather than a public feed. Open it
-      <a href="dashboard.html" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none;font-weight:600">fullscreen ↗</a>.
+      This is a live system trading a real IBKR paper account 24/7, served from my home server through a Cloudflare tunnel. Open it
+      <a href="https://dashboard.liranattar.dev" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none;font-weight:600">fullscreen ↗</a>.
     </p>
   </div>
 
