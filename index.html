@@ -129,6 +129,20 @@
     .badge.b-blue{background:#eaf2ff; color:#2563eb}
     .badge.b-amber{background:#fff4e5; color:#b8730c}
 
+    /* ── my apps (private, behind sign-in) ── */
+    .apps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0 0 30px}
+    @media(max-width:860px){.apps{grid-template-columns:1fr}}
+    .app{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink); background:var(--card);
+      border:1px solid var(--line2); border-radius:16px; padding:18px 18px; box-shadow:var(--shadow); transition:.2s}
+    .app:hover{transform:translateY(-3px); border-color:rgba(109,94,252,.3)}
+    .app .ic-c{width:46px; height:46px}
+    .app b{display:block; font-size:16px; font-weight:800; letter-spacing:-.01em}
+    .app span{display:block; font-size:12.5px; color:var(--mut); margin-top:2px}
+    .app .go{margin-left:auto; color:var(--faint)}
+    .ic-rose{background:rgba(244,63,94,.1); border:1px solid rgba(244,63,94,.2); color:#e11d48}
+    .ic-vio{background:var(--brandsoft); border:1px solid rgba(109,94,252,.22); color:var(--brand)}
+    .apps-note{text-align:center; font-size:12px; color:var(--faint); margin:-14px 0 10px}
+
     footer{margin-top:66px; border-top:1px solid var(--line2); padding:38px 24px; text-align:center; color:var(--faint); font-size:13px}
     footer a{color:var(--brand); text-decoration:none}
   </style>
@@ -140,6 +154,7 @@
   <nav>
     <div class="brand"><span class="mk">◆</span><div>Liran Attar<small>CS &amp; AI Engineer</small></div></div>
     <div class="nav-r">
+      <a href="#apps" class="nav-btn"><i data-lucide="layout-grid" style="width:15px;height:15px"></i> My apps</a>
       <a href="https://github.com/liranatt" target="_blank" rel="noopener" class="nav-btn"><i data-lucide="github" style="width:15px;height:15px"></i> GitHub</a>
       <a href="https://www.linkedin.com/in/liran-attar/" target="_blank" rel="noopener" class="nav-btn"><i data-lucide="linkedin" style="width:15px;height:15px"></i> LinkedIn</a>
     </div>
@@ -166,6 +181,32 @@
         <a href="#projects" class="cta primary"><i data-lucide="arrow-down" style="width:15px;height:15px"></i> See my work</a>
         <a href="mailto:lirattar@gmail.com" class="cta sec"><i data-lucide="mail" style="width:15px;height:15px"></i> Say hello</a>
       </div>
+    </section>
+
+    <!-- MY APPS: private dashboards on my home server (each asks to sign in) -->
+    <section id="apps">
+      <div class="st">
+        <div class="k">Private · sign-in required</div>
+        <h2>My apps</h2>
+      </div>
+      <div class="apps">
+        <a class="app" href="https://health.liranattar.dev/">
+          <span class="ic-c ic-rose"><i data-lucide="heart-pulse" style="width:22px;height:22px"></i></span>
+          <div><b>Health</b><span>Trainer, diet coach, schedule</span></div>
+          <i class="go" data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
+        </a>
+        <a class="app" href="https://money.liranattar.dev/">
+          <span class="ic-c ic-teal"><i data-lucide="wallet" style="width:22px;height:22px"></i></span>
+          <div><b>Money</b><span>Daily finance briefing</span></div>
+          <i class="go" data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
+        </a>
+        <a class="app" href="https://study.liranattar.dev/">
+          <span class="ic-c ic-vio"><i data-lucide="graduation-cap" style="width:22px;height:22px"></i></span>
+          <div><b>Study</b><span>Courses, timetable, podcast</span></div>
+          <i class="go" data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
+        </a>
+      </div>
+      <p class="apps-note">These run on my home server and are for my own use.</p>
     </section>
 
     <!-- PROJECTS -->
