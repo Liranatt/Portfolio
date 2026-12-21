@@ -1,323 +1,221 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liran Attar | CS & AI Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    :root{
-      --bg:#eef1f6; --card:#ffffff; --ink:#0f1729; --ink2:#334155; --mut:#7b8698; --faint:#aab4c4;
-      --line:#eceff4; --line2:#e2e7ef;
-      --brand:#6d5efc; --brand2:#8b7bff; --brandsoft:#efedff;
-      --up:#10b981; --down:#f43f5e; --amber:#f59e0b; --sky:#38bdf8;
-      --shadow:0 1px 2px rgba(16,24,40,.05), 0 10px 30px -12px rgba(16,24,40,.14);
-      --font:"Inter","Segoe UI Variable","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      --num:"JetBrains Mono","Roboto Mono","IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
-    }
-    *{box-sizing:border-box; margin:0; padding:0}
-    html,body{margin:0}
-    body{background:var(--bg); color:var(--ink);
-      font:15px/1.6 var(--font); -webkit-font-smoothing:antialiased; font-feature-settings:"kern" 1}
-    .num{font-family:var(--num); font-variant-numeric:tabular-nums}
-    .up{color:var(--up)}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Liran Attar</title>
+<meta name="description" content="Liran Attar, MSc student in computer science at Ben-Gurion University. Neural networks on graphs, covariance maps of language models, and side projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/strip.js"></script>
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); grid-template-areas: "intro sites" "work sites"; column-gap: clamp(48px, 7vw, 112px); max-width: 1360px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 56px); }
+  .intro { grid-area: intro; padding-top: clamp(40px, 9vh, 96px); }
+  .intro h1 { font-size: clamp(46px, 7.2vw, 96px); font-weight: 760; font-stretch: 118%; letter-spacing: -.04em; line-height: .92; }
+  .intro p { margin-top: 26px; max-width: 36em; color: var(--ink-2); font-size: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 20px; font-weight: 600; }
 
-    /* soft brand glows in the background */
-    .glow{position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; opacity:.5}
-    .glow-1{width:560px; height:560px; background:radial-gradient(circle,rgba(109,94,252,.18),transparent 70%); top:-160px; left:-120px}
-    .glow-2{width:460px; height:460px; background:radial-gradient(circle,rgba(56,189,248,.14),transparent 70%); top:2%; right:-120px}
+  .side > h2 { font-size: 15px; font-weight: 650; font-stretch: 100%; letter-spacing: 0; color: var(--ink-3); }
 
-    /* ── nav ── */
-    nav{position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
-      gap:12px; padding:12px 30px; background:rgba(255,255,255,.82); backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--line2)}
-    .brand{display:flex; align-items:center; gap:11px; font-weight:800; font-size:16px; letter-spacing:-.02em}
-    .brand .mk{width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--brand),var(--brand2));
-      display:grid; place-items:center; color:#fff; font-size:15px; box-shadow:0 6px 16px -4px rgba(109,94,252,.5)}
-    .brand small{display:block; font-weight:500; font-size:10.5px; color:var(--mut); letter-spacing:.05em}
-    .nav-r{display:flex; align-items:center; gap:8px}
-    .nav-btn{display:inline-flex; align-items:center; gap:7px; font:600 12.5px/1 var(--font); text-decoration:none;
-      padding:9px 14px; border-radius:9px; border:1px solid var(--line2); background:#fff; color:var(--ink2); transition:.16s}
-    .nav-btn:hover{background:#f8f9fc; border-color:#d6dbe6; transform:translateY(-1px); color:var(--brand)}
+  .sites { grid-area: sites; }
+  .sites .in { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; padding-block: clamp(40px, 9vh, 96px) 32px; }
+  .sites .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .sites .head h2 { font-size: 15px; font-weight: 650; font-stretch: 100%; letter-spacing: 0; color: var(--ink-3); }
+  .door { display: block; padding: 20px 0 18px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .door:last-of-type { border-bottom: 1px solid var(--line); }
+  .door b { display: flex; align-items: baseline; font-size: clamp(36px, 3.6vw, 50px); font-weight: 720; font-stretch: 112%; letter-spacing: -.035em; line-height: 1.05; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  .door b i { font-style: normal; margin-left: 5px; color: var(--c); }
+  .door b .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--c); } .door b .sq { width: 13px; height: 13px; border-radius: 4px; background: var(--c); }
+  .door span { display: block; margin-top: 4px; color: var(--ink-3); font-size: 15px; }
+  .door:hover b, .door:focus-visible b { transform: translateX(8px); }
+  .door.health { --c: var(--health-b); } .door.money { --c: var(--money-b); } .door.study { --c: var(--study-b); }
+  .state { margin-top: 16px; font-size: 14.5px; line-height: 1.5; color: var(--ink-3); }
 
-    .wrap{max-width:1120px; margin:0 auto; padding:0 26px; position:relative; z-index:1}
+  .work { grid-area: work; padding: clamp(48px, 9vh, 88px) 0 40px; }
+  .item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 40px); align-items: start; padding-block: 34px; border-top: 1px solid var(--line); margin-top: 0; }
+  .work h2 + .item { margin-top: 14px; } .thesis + .item { border-top: 0; }
+  .item h3 { font-size: clamp(23px, 2.3vw, 30px); font-weight: 700; } .item h3 a { color: inherit; text-decoration: none; } .item h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .item .kind { font-size: 14.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
+  .item p { margin-top: 12px; color: var(--ink-2); }
+  .item .links { margin-top: 16px; font-size: 16px; }
+  .shot { border-radius: var(--r); overflow: hidden; background: var(--raise); display: block; color: inherit; text-decoration: none; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot.plain { background: none; border-radius: 0; }
+  .bars { padding: 22px 20px 20px; font-size: 14.5px; color: var(--ink-2); }
+  .bars div + div { margin-top: 14px; } .bars b { float: right; color: var(--ink); font-weight: 700; }
+  .bars i { display: block; height: 14px; margin-top: 6px; border-radius: 0 4px 4px 0; background: var(--ink-3); } .bars .us i { background: var(--blue); }
+  .bars small { display: block; margin-top: 16px; color: var(--ink-3); font-size: 13.5px; line-height: 1.45; }
+  .flow { margin: 0; padding: 20px; list-style: none; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+  .flow li { position: relative; padding: 0 0 18px 26px; } .flow li:last-child { padding-bottom: 0; }
+  .flow li::before { content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; left: 4.25px; top: 19px; bottom: 0; width: 1.5px; background: var(--line); }
+  .flow b { display: block; color: var(--ink); }
+  .work h2:not(:first-child) { margin-top: 56px; }
+  .thesis { margin-top: 14px; padding: clamp(22px, 2.6vw, 36px); border-radius: 20px; background: var(--raise); }
+  .thesis .kind { font-size: 14.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
+  .thesis h3 { font-size: clamp(27px, 3vw, 40px); font-weight: 720; letter-spacing: -.03em; }
+  .thesis p { margin-top: 14px; max-width: 42em; color: var(--ink-2); }
+  .cl { overflow: visible; } .cl line { stroke: var(--ink-3); stroke-opacity: .4; stroke-width: .25; } .cl circle { fill: var(--blue); stroke: var(--bg); stroke-width: .4; } .cl .hi circle { fill: var(--orange); }
+  .small { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
+  .small li { padding: 16px 0 18px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.5; color: var(--ink-2); } .small a { display: block; font-weight: 650; font-size: 18px; color: var(--ink); text-decoration: none; } .small a:hover { text-decoration: underline; }
+  footer { grid-column: 1; padding-block: 12px 44px; font-size: 14.5px; color: var(--ink-3); }
 
-    /* ── hero ── */
-    .hero{text-align:center; padding:84px 0 58px}
-    .hi{display:inline-flex; align-items:center; gap:8px; font:700 11px/1 var(--num); letter-spacing:.12em;
-      text-transform:uppercase; color:var(--brand); background:var(--brandsoft); padding:7px 13px; border-radius:20px; margin-bottom:26px}
-    .hero h1{font-size:clamp(44px,8vw,78px); font-weight:800; letter-spacing:-.04em; line-height:.98}
-    .hero .tag{font-size:clamp(15px,2vw,18px); color:var(--ink2); max-width:600px; margin:24px auto 0; line-height:1.7}
-    .hero .tag em{font-style:normal; color:var(--brand); font-weight:600}
-    .chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:30px auto 34px; max-width:640px}
-    .chip{font:600 11.5px/1 var(--font); letter-spacing:.02em; color:var(--ink2); padding:7px 13px; border-radius:20px;
-      border:1px solid var(--line2); background:#fff}
-    .ctas{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
-    .cta{display:inline-flex; align-items:center; gap:8px; min-width:168px; justify-content:center; text-decoration:none;
-      padding:13px 26px; border-radius:11px; font:600 14px/1 var(--font); transition:.2s}
-    .cta.primary{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; box-shadow:0 12px 28px -10px rgba(109,94,252,.6)}
-    .cta.primary:hover{transform:translateY(-2px); filter:brightness(1.05)}
-    .cta.sec{background:#fff; border:1px solid var(--line2); color:var(--ink2)}
-    .cta.sec:hover{transform:translateY(-2px); border-color:#d6dbe6}
-
-    /* ── section title ── */
-    .st{text-align:center; margin:40px 0 26px}
-    .st .k{font:700 11px/1 var(--num); letter-spacing:.14em; text-transform:uppercase; color:var(--mut)}
-    .st h2{font-size:clamp(24px,3.4vw,34px); font-weight:800; letter-spacing:-.02em; margin-top:10px}
-
-    /* ── featured card ── */
-    .feat{background:var(--card); border:1px solid var(--line2); border-radius:20px; box-shadow:var(--shadow);
-      overflow:hidden; margin-bottom:22px; position:relative}
-    .feat::before{content:""; position:absolute; top:0; left:0; right:0; height:3px;
-      background:linear-gradient(90deg,var(--brand),var(--sky))}
-    .feat-in{display:grid; grid-template-columns:1.15fr 1fr; gap:0}
-    @media(max-width:860px){.feat-in{grid-template-columns:1fr}}
-    .feat-l{padding:34px 34px 30px}
-    .feat-top{display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap}
-    .ic-badge{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; flex-shrink:0;
-      background:linear-gradient(135deg,var(--brand),var(--brand2)); box-shadow:0 8px 18px -5px rgba(109,94,252,.55)}
-    .badge{font:700 10.5px/1 var(--num); letter-spacing:.06em; text-transform:uppercase; padding:6px 11px; border-radius:20px}
-    .badge.live{background:#eafaf3; color:#0a8f5f; display:inline-flex; align-items:center; gap:6px}
-    .badge.live .d{width:6px; height:6px; border-radius:50%; background:var(--up); box-shadow:0 0 8px var(--up); animation:pulse 1.8s infinite}
-    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-    .badge.feat-b{background:var(--brandsoft); color:var(--brand)}
-    .feat h3{font-size:23px; font-weight:800; letter-spacing:-.02em; margin-bottom:12px}
-    .feat p{color:var(--ink2); font-size:14.5px; line-height:1.72; margin-bottom:16px}
-    .feat p em{font-style:normal; color:var(--brand); font-weight:600}
-    .feat-tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:22px}
-    .t{font:600 11.5px/1 var(--font); color:var(--ink2); background:#f4f6fa; border:1px solid var(--line); padding:6px 11px; border-radius:20px}
-    .feat-acts{display:flex; gap:10px; flex-wrap:wrap}
-    .btn{display:inline-flex; align-items:center; gap:7px; text-decoration:none; padding:11px 17px; border-radius:10px;
-      font:600 13px/1 var(--font); transition:.18s}
-    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; box-shadow:0 10px 22px -9px rgba(109,94,252,.6)}
-    .btn.primary:hover{transform:translateY(-2px); filter:brightness(1.05)}
-    .btn.ghost{background:#fff; border:1px solid var(--line2); color:var(--ink2)}
-    .btn.ghost:hover{background:#f8f9fc; transform:translateY(-2px)}
-    /* featured right: stat panel */
-    .feat-r{background:linear-gradient(165deg,#f7f8fc,#eef1f8); border-left:1px solid var(--line); padding:30px 30px;
-      display:flex; flex-direction:column; justify-content:center; gap:14px}
-    @media(max-width:860px){.feat-r{border-left:0; border-top:1px solid var(--line)}}
-    .feat-r .lbl{font:700 10.5px/1 var(--num); letter-spacing:.1em; text-transform:uppercase; color:var(--mut)}
-    .statgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-    .sbox{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px}
-    .sbox .k{font-size:10.5px; color:var(--mut); font-weight:600; text-transform:uppercase; letter-spacing:.04em}
-    .sbox .v{font:800 22px/1.1 var(--num); letter-spacing:-.02em; margin-top:7px}
-    .sbox .s{font-size:10.5px; color:var(--faint); margin-top:4px}
-
-    /* ── project grid ── */
-    .grid{display:grid; grid-template-columns:1fr 1fr; gap:22px}
-    @media(max-width:860px){.grid{grid-template-columns:1fr}}
-    .pc{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px 28px; box-shadow:var(--shadow);
-      display:flex; flex-direction:column; transition:.28s cubic-bezier(.4,0,.2,1)}
-    .pc:hover{transform:translateY(-5px); border-color:rgba(109,94,252,.25); box-shadow:0 26px 50px -18px rgba(16,24,40,.28)}
-    .pc-top{display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap}
-    .pc h3{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-bottom:11px}
-    .pc p{color:var(--ink2); font-size:14px; line-height:1.7; margin-bottom:14px; flex-grow:1}
-    .pc .extra{display:none; color:var(--mut); font-size:13.5px; line-height:1.68; margin-bottom:12px}
-    .pc .extra.open{display:block}
-    .more{background:none; border:0; padding:0; margin:0 0 16px; font:600 13px/1 var(--font); color:var(--brand); cursor:pointer;
-      display:inline-flex; align-items:center; gap:4px}
-    .more:hover{color:var(--brand2)}
-    .pc-tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:20px}
-    .pc-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto}
-    .ic-c{width:42px; height:42px; border-radius:11px; display:grid; place-items:center; flex-shrink:0}
-    .ic-teal{background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.2); color:#0a8f5f}
-    .ic-sky{background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.24); color:#0891b2}
-    .badge.b-blue{background:#eaf2ff; color:#2563eb}
-    .badge.b-amber{background:#fff4e5; color:#b8730c}
-
-    /* ── my apps (private, behind sign-in) ── */
-    .apps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0 0 30px}
-    @media(max-width:860px){.apps{grid-template-columns:1fr}}
-    .app{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink); background:var(--card);
-      border:1px solid var(--line2); border-radius:16px; padding:18px 18px; box-shadow:var(--shadow); transition:.2s}
-    .app:hover{transform:translateY(-3px); border-color:rgba(109,94,252,.3)}
-    .app .ic-c{width:46px; height:46px}
-    .app b{display:block; font-size:16px; font-weight:800; letter-spacing:-.01em}
-    .app span{display:block; font-size:12.5px; color:var(--mut); margin-top:2px}
-    .app .go{margin-left:auto; color:var(--faint)}
-    .ic-rose{background:rgba(244,63,94,.1); border:1px solid rgba(244,63,94,.2); color:#e11d48}
-    .ic-vio{background:var(--brandsoft); border:1px solid rgba(109,94,252,.22); color:var(--brand)}
-    .apps-note{text-align:center; font-size:12px; color:var(--faint); margin:-14px 0 10px}
-
-    footer{margin-top:66px; border-top:1px solid var(--line2); padding:38px 24px; text-align:center; color:var(--faint); font-size:13px}
-    footer a{color:var(--brand); text-decoration:none}
-  </style>
+  @media (max-width: 1080px) { .page { grid-template-columns: minmax(0, 1fr) minmax(220px, 260px); } .item { grid-template-columns: 1fr; } .shot { max-width: 420px; } }
+  @media (max-width: 800px) {
+    .thesis { margin-inline: calc(-1 * clamp(20px, 4vw, 56px)); border-radius: 0; padding-inline: clamp(20px, 4vw, 56px); } .small { grid-template-columns: 1fr; }
+    .page { display: block; }
+    .intro { padding-top: 34px; } .intro p { margin-top: 16px; font-size: 17px; }
+    .sites .in { position: static; min-height: 0; padding-block: 34px 0; }
+    .sites .head { margin-bottom: 6px; }
+    .door { padding: 14px 0 13px; } .door b { font-size: 34px; }
+    .work { padding-top: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .door:hover b { transform: none; } }
+</style>
 </head>
 <body>
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
+<div class="page">
+  <header class="intro">
+    <h1>Liran Attar</h1>
+    <p>MSc student in computer science at Ben-Gurion University. I research neural networks on graphs, and right now I focus on learning from covariance maps of LLMs. I like to take complex math, put it into code, and experiment to see how I can benefit from it.</p>
+    <nav class="links" aria-label="Contact">
+      <a href="https://github.com/Liranatt">GitHub</a>
+      <a href="https://www.linkedin.com/in/liran-attar/">LinkedIn</a>
+      <a href="mailto:lirattar@gmail.com">Email</a>
+    </nav>
+  </header>
 
-  <nav>
-    <div class="brand"><span class="mk">◆</span><div>Liran Attar<small>CS &amp; AI Engineer</small></div></div>
-    <div class="nav-r">
-      <a href="#apps" class="nav-btn"><i data-lucide="layout-grid" style="width:15px;height:15px"></i> My apps</a>
-      <a href="https://github.com/liranatt" target="_blank" rel="noopener" class="nav-btn"><i data-lucide="github" style="width:15px;height:15px"></i> GitHub</a>
-      <a href="https://www.linkedin.com/in/liran-attar/" target="_blank" rel="noopener" class="nav-btn"><i data-lucide="linkedin" style="width:15px;height:15px"></i> LinkedIn</a>
+  <aside class="sites" aria-labelledby="sites-h">
+    <div class="in">
+      <div class="head"><h2 id="sites-h">My sites</h2>
+        <button class="theme" aria-label="Switch between light and dark" title="Light or dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div>
+      <a class="door health" href="https://health.liranattar.dev/"><b>Health<i class="dot"></i></b><span>Training, meals and a coach</span></a>
+      <a class="door money" href="https://money.liranattar.dev/"><b>Money<i class="sq"></i></b><span>The daily finance briefing</span></a>
+      <a class="door study" href="https://study.liranattar.dev/"><b>Study<i>/</i></b><span>Courses, timetable and podcasts</span></a>
+      <p class="state" id="state">Private, on my home server. One sign-in opens all three.</p>
     </div>
-  </nav>
+  </aside>
 
-  <div class="wrap">
-    <!-- HERO -->
-    <section class="hero">
-      <span class="hi">Welcome to my corner of the internet</span>
-      <h1>Liran Attar</h1>
-      <p class="tag">
-        Final-year CS student at BGU — starting an MSc in CS (with thesis) next year.
-        I like to take complex math, put it into code, <em>and experiment to see how I can benefit from it.</em>
-      </p>
-      <div class="chips">
-        <span class="chip">C++</span>
-        <span class="chip">Deep Learning</span>
-        <span class="chip">Machine Learning</span>
-        <span class="chip">Quant Finance</span>
-        <span class="chip">AI Agents</span>
-        <span class="chip">Concurrent Programming</span>
+  <main class="work side" id="projects">
+    <h2>Research</h2>
+    <article class="thesis">
+      <div class="kind">MSc thesis, in progress</div>
+      <h3>Learning from covariance maps of LLMs</h3>
+      <p>At every layer of a language model, a covariance map shows how the words of the text relate to each other inside the model. The model stays frozen, and I study what can be learned from its maps. The first test is early exit: knowing that the answer is ready, and stopping before the last layer.</p>
+    </article>
+    <article class="item">
+      <a class="shot plain" href="/polymarket/" tabindex="-1" aria-hidden="true"><svg class="cl" id="cl"></svg></a>
+      <div>
+        <div class="kind">Learning on Graphs course project, 2026</div>
+        <h3><a href="/polymarket/">Cliques, not networks</a></h3>
+        <p>Which prediction market moves which? I recorded Polymarket every minute and let six kinds of graph model look for the network behind it. None beat a simple baseline, and the reason was printed on the contracts.</p>
+        <div class="links"><a href="/polymarket/">See the graph</a></div>
       </div>
-      <div class="ctas">
-        <a href="#projects" class="cta primary"><i data-lucide="arrow-down" style="width:15px;height:15px"></i> See my work</a>
-        <a href="mailto:lirattar@gmail.com" class="cta sec"><i data-lucide="mail" style="width:15px;height:15px"></i> Say hello</a>
+    </article>
+    <article class="item" id="nba">
+      <a class="shot plain" href="/nba/" tabindex="-1" aria-hidden="true"><svg id="mini"></svg></a>
+      <div>
+        <div class="kind">Side research, 2026</div>
+        <h3><a href="/nba/">Who opened the shot?</a></h3>
+        <p>A drive pulls three defenders, and a team-mate on the other side is suddenly free. The box score gives the driver nothing. I measure what he opened with a line that separates the ten players, in 631 NBA games of tracking data.</p>
+        <div class="links"><a href="/nba/">See how it works</a><a href="https://github.com/Liranatt/beyond-gravity">Code</a></div>
       </div>
-    </section>
+    </article>
 
-    <!-- MY APPS: private dashboards on my home server (each asks to sign in) -->
-    <section id="apps">
-      <div class="st">
-        <div class="k">Private · sign-in required</div>
-        <h2>My apps</h2>
+    <h2>Projects</h2>
+    <article class="item">
+      <a class="shot" href="/trading/" tabindex="-1" aria-hidden="true"><div class="bars">
+        <div class="us">The strategy <b class="num">+14.43%</b><i style="width:100%"></i></div>
+        <div>Holding SPY <b class="num">+9.83%</b><i style="width:68.1%"></i></div>
+        <small>Backtest on a held-out window, January to May 2026, after costs. 65 trades.</small></div></a>
+      <div>
+        <div class="kind">Trading system, paused since December 2026</div>
+        <h3><a href="/trading/">Information-Diffusion-Lag</a></h3>
+        <p>When a Polymarket prediction market snaps on a catalyst, the linked stock often re-prices more slowly. The rules are optimized with the Cross-Entropy Method, sized with half-Kelly, and ran hourly on an IBKR paper account.</p>
+        <div class="links"><a href="/trading/">Case study</a><a href="https://github.com/Liranatt/Information-Diffusion-Lag">Code</a></div>
       </div>
-      <div class="apps">
-        <a class="app" href="https://health.liranattar.dev/">
-          <span class="ic-c ic-rose"><i data-lucide="heart-pulse" style="width:22px;height:22px"></i></span>
-          <div><b>Health</b><span>Trainer, diet coach, schedule</span></div>
-          <i class="go" data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
-        </a>
-        <a class="app" href="https://money.liranattar.dev/">
-          <span class="ic-c ic-teal"><i data-lucide="wallet" style="width:22px;height:22px"></i></span>
-          <div><b>Money</b><span>Daily finance briefing</span></div>
-          <i class="go" data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
-        </a>
-        <a class="app" href="https://study.liranattar.dev/">
-          <span class="ic-c ic-vio"><i data-lucide="graduation-cap" style="width:22px;height:22px"></i></span>
-          <div><b>Study</b><span>Courses, timetable, podcast</span></div>
-          <i class="go" data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
-        </a>
+    </article>
+    <article class="item">
+      <a class="shot" href="https://github.com/Liranatt/GrainLens" tabindex="-1" aria-hidden="true"><img src="/assets/grains.jpg" width="645" height="421" alt="" loading="lazy"></a>
+      <div>
+        <div class="kind">With a materials engineering student</div>
+        <h3><a href="https://github.com/Liranatt/GrainLens">GrainLens</a></h3>
+        <p>Finds the grains in electron microscope images of steel and measures each one: its area, its shape, and how the sizes spread. I wrote the image processing and the viewer. In this image, from the public UHCS dataset, it counted 143 grains.</p>
+        <div class="links"><a href="https://github.com/Liranatt/GrainLens">Code</a></div>
       </div>
-      <p class="apps-note">These run on my home server and are for my own use.</p>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="st">
-        <div class="k">Featured work</div>
-        <h2>Projects</h2>
+    </article>
+    <article class="item">
+      <div class="shot"><ol class="flow">
+        <li><b>The watch</b>Sleep, heart rate, HRV, workouts</li>
+        <li><b>The math, in code</b>Baselines, sleep score, training load</li>
+        <li><b>The model, last</b>It explains numbers that were already checked</li></ol></div>
+      <div>
+        <div class="kind">Runs every day, behind my Health site</div>
+        <h3><a href="https://github.com/Liranatt/garmin-project">Garmin Health Intelligence</a></h3>
+        <p>I wanted to use my own Garmin data and not just look at summaries, so I built a pipeline that computes the metrics from scratch. Every number is calculated and validated before a language model sees it.</p>
+        <div class="links"><a href="https://github.com/Liranatt/garmin-project">Code</a></div>
       </div>
-
-      <!-- FEATURED: Quant Trading System (CEM) -->
-      <div class="feat">
-        <div class="feat-in">
-          <div class="feat-l">
-            <div class="feat-top">
-              <div class="ic-badge"><i data-lucide="trending-up" style="width:22px;height:22px"></i></div>
-              <span class="badge live"><span class="d"></span>Live system</span>
-              <span class="badge feat-b">Featured</span>
-            </div>
-            <h3>Quantitative Trading System</h3>
-            <p>
-              <em>Information-Diffusion-Lag</em> — a rule-based event strategy: when a Polymarket prediction market
-              snaps on a catalyst, the mapped stock often re-prices more slowly. The policy is optimized with the
-              <em>Cross-Entropy Method</em>, validated on a leakage-safe held-out test window, sized with
-              half-Kelly, and it runs hourly against a live IBKR paper account — with its own live operations dashboard.
-            </p>
-            <div class="feat-tags">
-              <span class="t">Python</span><span class="t">Cross-Entropy Method</span><span class="t">Leakage-safe test</span>
-              <span class="t">Half-Kelly</span><span class="t">Interactive Brokers</span><span class="t">PostgreSQL</span><span class="t">FastAPI</span>
-            </div>
-            <div class="feat-acts">
-              <a href="/trading" class="btn primary">Case study &amp; live dashboard <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
-              <a href="https://github.com/Liranatt/Information-Diffusion-Lag" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="github" style="width:14px;height:14px"></i> Source</a>
-            </div>
-          </div>
-          <div class="feat-r">
-            <div class="lbl">T1+T3 · leakage-safe test · Jan–May 2026</div>
-            <div class="statgrid">
-              <div class="sbox"><div class="k">Test return · SPY</div><div class="v up">+14.43%</div><div class="s">vs B&amp;H +9.83%</div></div>
-              <div class="sbox"><div class="k">Excess vs SPY</div><div class="v up">+4.60 pp</div><div class="s">QQQ +1.42 pp</div></div>
-              <div class="sbox"><div class="k">Sharpe</div><div class="v">2.53</div><div class="s">vs 1.82</div></div>
-              <div class="sbox"><div class="k">Max DD</div><div class="v">−5.68%</div><div class="s">65 trades</div></div>
-            </div>
-          </div>
-        </div>
+    </article>
+    <article class="item">
+      <a class="shot" href="/gps/GPS_PRESENTATION.html" tabindex="-1" aria-hidden="true"><img src="/assets/campus.jpg" width="900" height="479" alt="" loading="lazy"></a>
+      <div>
+        <div class="kind">Deep Learning course project</div>
+        <h3><a href="/gps/GPS_PRESENTATION.html">Visual Geo-Localization</a></h3>
+        <p>Given one photo from somewhere on campus, predict where it was taken. An ensemble of EfficientNet, ResNet and ConvNeXt, trained on 3,646 photos we took, is off by 5.24 m on average. On the map: green is a small error, red a large one.</p>
+        <div class="links"><a href="/gps/GPS_PRESENTATION.html">Slides</a><a href="https://huggingface.co/spaces/liranatt/GPU_Modell_Liran_and_Tom">Demo</a><a href="/FINAL_GPS_PROJECT%20(3).pdf">Paper</a></div>
       </div>
+    </article>
 
-      <!-- SECONDARY GRID -->
-      <div class="grid">
-        <!-- Garmin -->
-        <div class="pc">
-          <div class="pc-top">
-            <div class="ic-c ic-teal"><i data-lucide="activity" style="width:20px;height:20px"></i></div>
-            <span class="badge live"><span class="d"></span>Live system</span>
-          </div>
-          <h3>Garmin Health Intelligence</h3>
-          <p>I wanted to actually use my own Garmin data — not just look at summaries. So I built a pipeline that computes
-            physiological metrics from scratch: Garth ingestion &rarr; PostgreSQL &rarr; FastAPI &rarr; GitHub Pages dashboard &rarr; a multi-agent interpretation layer.</p>
-          <div class="extra" id="garmin-extra">
-            The agents are set up so that all the math — HRV baselines, sleep scoring, training load — is computed and
-            validated before any LLM sees it. The agents reason over verified numbers, not raw data. That's the whole idea: keep the math honest.
-          </div>
-          <button class="more" id="garmin-btn" onclick="toggleCard('garmin')">Read more</button>
-          <div class="pc-tags">
-            <span class="t">Python</span><span class="t">CrewAI</span><span class="t">PostgreSQL</span><span class="t">FastAPI</span><span class="t">GitHub Pages</span>
-          </div>
-          <div class="pc-acts">
-            <a href="/garmin" class="btn primary">Case study &amp; demo <i data-lucide="arrow-right" style="width:13px;height:13px"></i></a>
-            <a href="https://github.com/Liranatt/garmin-project" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="github" style="width:13px;height:13px"></i> Repo</a>
-          </div>
-        </div>
+    <h2>Smaller builds</h2>
+    <ul class="small">
+      <li><a href="https://github.com/Liranatt/cointegration_in_cpp">Pair scanner in C++</a>Scans more than 120,000 pairs of S&amp;P 500 stocks for cointegration, on all the cores at once.</li>
+      <li><a href="https://github.com/Liranatt/key_value_DB">Key-value store in C++</a>In memory and thread-safe, with its own TCP server and a log that brings the data back after a restart.</li>
+      <li><a href="https://github.com/Liranatt/fin-briefing">Daily finance briefing</a>The collectors, the number checks and the podcast behind my Money site.</li>
+      <li><a href="https://github.com/Liranatt/study-briefing">Study pipeline</a>Collects the course material and builds the knowledge base behind my Study site.</li>
+      <li><a href="https://github.com/Liranatt/XBRL-Statement-Parser">XBRL parser</a>Rebuilds income statements and balance sheets from raw SEC filings.</li>
+      <li><a href="https://github.com/Liranatt/flights_to_email">Flight deals by email</a>Searches round trips every week, ranks them by price and duration, and emails the best.</li>
+    </ul>
+  </main>
+  <footer>&copy; 2026 Liran Attar</footer>
+</div>
 
-        <!-- GPS -->
-        <div class="pc">
-          <div class="pc-top">
-            <div class="ic-c ic-sky"><i data-lucide="map-pin" style="width:20px;height:20px"></i></div>
-            <span class="badge b-blue">Course project · Deep Learning</span>
-          </div>
-          <h3>Visual Geo-Localization</h3>
-          <p>Final project for the Deep Learning course at BGU. Given a photo taken somewhere on campus, predict the GPS
-            coordinates — no signal, just the image. Trained an ensemble on a custom 3,646-image dataset with 360&deg; rotational coverage per location.</p>
-          <div class="extra" id="gps-extra">
-            <strong style="color:var(--ink2)">Architecture:</strong> ensemble of EfficientNet-B0, ResNet18 and ConvNeXt with transfer
-            learning, treating localization as coordinate regression rather than retrieval.<br><br>
-            <strong style="color:var(--ink2)">Result:</strong> 5.24 m mean coordinate error in a GPS-denied environment.
-          </div>
-          <button class="more" id="gps-btn" onclick="toggleCard('gps')">Read more</button>
-          <div class="pc-tags">
-            <span class="t">PyTorch</span><span class="t">EfficientNet</span><span class="t">ResNet</span><span class="t">ConvNeXt</span><span class="t">Transfer Learning</span>
-          </div>
-          <div class="pc-acts">
-            <a href="/gps/GPS_PRESENTATION.html" class="btn primary">Slides <i data-lucide="monitor" style="width:13px;height:13px"></i></a>
-            <a href="https://huggingface.co/spaces/liranatt/GPU_Modell_Liran_and_Tom" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="rocket" style="width:13px;height:13px"></i> Demo</a>
-            <a href="/FINAL_GPS_PROJECT%20(3).pdf" target="_blank" rel="noopener" class="btn ghost"><i data-lucide="file-text" style="width:13px;height:13px"></i> Paper</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+<script src="/nba/data.js"></script>
+<script src="/polymarket/data.js"></script>
+<script src="/polymarket/cliques.js"></script>
+<script>
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, el = Strip.el;
 
-  <footer>
-    <span>&copy; 2026 <a href="https://liranattar.dev">Liran Attar</a>. All rights reserved.</span>
-  </footer>
+  // A sign-in on any of the three sites leaves a small marker cookie (no secret in it); it only changes this sentence.
+  if (/(^|; )la_in=1/.test(document.cookie)) {
+    var s = document.getElementById('state'), a = document.createElement('a');
+    a.href = 'https://health.liranattar.dev/_auth/logout'; a.textContent = 'Sign out';
+    s.textContent = 'You are signed in on this device. '; s.append(a);
+  }
 
-  <script>
-    function toggleCard(id){
-      var e=document.getElementById(id+'-extra'), b=document.getElementById(id+'-btn');
-      var open=e.classList.contains('open');
-      e.classList.toggle('open',!open);
-      b.textContent=open?'Read more':'Read less';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // The Polymarket card: the real graph, one block for every question.
+  Cliques.draw($('cl'), POLY.real).groups[3].classList.add('hi');
+
+  // The small court: the first play of the study, under the pointer.
+  var c = Strip.court($('mini')), P = NBA.plays.lillard, h = 1, men = [];
+  for (var i = 0; i < 10; i++) men.push(Strip.man(c.svg, i < 5));
+  function frame(f) {
+    var k = Math.min(Math.floor(f), P.xy.length - 2), w = f - k, pos = [];
+    for (var i = 0; i < 10; i++) {
+      var x = P.xy[k][2 * i] * (1 - w) + P.xy[k + 1][2 * i] * w, y = P.xy[k][2 * i + 1] * (1 - w) + P.xy[k + 1][2 * i + 1] * w;
+      pos.push([x, y]); men[i].setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + c.y(y).toFixed(2) + ')');
     }
-    lucide.createIcons();
-  </script>
+    men[h].firstChild.classList.add('ball'); c.strip(Strip.split(pos, h, 2, 3, 360));
+  }
+  var FROM = 5, TO = 17, busy = false;   // 7.0 s to 9.4 s, the first two moments of the figure
+  function run() { if (busy || still) return; busy = true; var t0 = performance.now(); (function go(t) { var f = Math.max(0, Math.min(1, (t - t0) / 3200)); frame(FROM + (TO - FROM) * f); if (f < 1) requestAnimationFrame(go); else busy = false; })(t0); }
+  frame(TO); $('nba').addEventListener('pointerenter', run);
+})();
+</script>
 </body>
 </html>

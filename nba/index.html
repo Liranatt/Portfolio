@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<!-- The paper is under anonymous review: keep this page out of search engines until that is over, then delete the next line. -->
+<meta name="robots" content="noindex">
+<title>Who opened the shot? | Liran Attar</title>
+<meta name="description" content="What a basketball player opens for his team-mates, measured with a line that separates the ten players on the court.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/study.css">
+<script src="/assets/strip.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a href="/">Liran Attar</a>
+  <a class="code" href="https://github.com/Liranatt/beyond-gravity">Code on GitHub</a>
+  <button class="theme" aria-label="Switch between light and dark" title="Light or dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+</header>
+
+<main>
+  <section class="top">
+    <h1>Who opened the shot?</h1>
+    <p class="lede">A player drives and three defenders go with him. On the other side of the court a team-mate is suddenly free. The box score gives the driver nothing. This study measures what he opened, with one straight line.</p>
+    <p class="by">Side research by Liran Attar, December 2026. The paper is submitted and under review.</p>
+  </section>
+
+  <section class="play" id="play" aria-label="Three real plays">
+    <div class="tabs" role="group" aria-label="Choose a play">
+      <button data-play="lillard" aria-pressed="true">Lillard drives</button>
+      <button data-play="curry" aria-pressed="false">Two go out to Curry</button>
+      <button data-play="james" aria-pressed="false">Two go with LeBron</button>
+    </div>
+    <div class="stage">
+      <svg id="court" role="img" aria-label="Half court with ten players and the widest empty strip between two groups of them"></svg>
+      <div class="read">
+        <div class="width"><b class="num" id="w">0</b> ft</div>
+        <div class="count" id="count"></div>
+        <p id="story" aria-live="polite"></p>
+        <div class="side">
+          <div class="cap">The same ten players, seen along the line</div>
+          <svg id="row" viewBox="0 0 100 15" aria-hidden="true"></svg>
+        </div>
+        <p class="hint" id="hint">Drag any player and the line is calculated again.</p>
+        <ul class="key"><li><svg viewBox="-2 -2 4 4"><circle r="1.4" class="k-off"/></svg>attacker</li><li><svg viewBox="-2 -2 4 4"><circle r="1.4" class="k-ball"/></svg>has the ball</li><li><svg viewBox="-2 -2 4 4"><path d="M-1-1L1 1M-1 1L1-1" class="k-def"/></svg>defender</li></ul>
+      </div>
+    </div>
+    <div class="time">
+      <button id="go" aria-label="Play">Play</button>
+      <input type="range" id="t" min="0" max="100" step="1" value="0" aria-label="Time in the play">
+      <output id="clock" class="num"></output>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2>One line, two games</h2>
+    <p>Ten players are ten points on the floor. A straight line cuts them into two groups, and because the game is five on five, one attacker too few on one side is one too many on the other. When three defenders follow Lillard, he is in a two on three. The same line leaves his team-mates in a three on two.</p>
+    <p>In geometry a line like this is called a separating hyperplane. Around it there is an empty strip, and the width of the strip is the size of what he opened. A strip of 1 ft closes with one step: a defender is back in 0.2 seconds. At 9 ft he needs 1.8 seconds.</p>
+    <ol class="steps">
+      <li><b>Look along one direction.</b> Place the ten players on it, as if you see the court from the side. That is the row of marks next to the court above.</li>
+      <li><b>Keep the gaps with the right count.</b> For example, two attackers and three defenders on the side of the ball.</li>
+      <li><b>Turn and repeat.</b> Do it all around the court, five times a second, and keep the widest gap.</li>
+    </ol>
+    <p>Wide spacing also leaves empty strips, and nobody created those. So a player gets credit only if the strip opened while he had the ball, and only if he is outnumbered by the defenders around him.</p>
+  </section>
+
+  <section class="charts" aria-label="Results">
+    <h2>What a wide strip is worth</h2>
+    <p class="intro">Everything here comes from 631 games of the 2015-16 season, 127,918 possessions. Points per shot are expected points, from where the shooter stands, how far his defender is and who he is. Thin bars are 95% intervals. The second and third charts use set half-court play only.</p>
+    <div class="grid">
+      <figure><h3>The wider the strip, the better the shot</h3><p>A guarded three-point shooter, two seconds later. Behind a strip of 8 to 10 ft his shot improves by 0.12 points, and by 0.05 when he is not behind one.</p><svg data-chart="size"></svg></figure>
+      <figure><h3>It also buys time</h3><p>Seconds until a defender is back within 6 ft of a player on the other side, after a pass across a three on two.</p><svg data-chart="back"></svg></figure>
+      <figure><h3>Pulling defenders in is what opens it</h3><p>With the ball and the attackers in the same places, a wide strip is there in 8% of moments when the two nearest defenders stand far, and in 20% when they stand close.</p><svg data-chart="close"></svg></figure>
+      <figure><h3>The more men he draws, the more he creates</h3><p>Points more than in the same situation without his move, by how many men he is short of within 12 ft.</p>
+        <ul class="key"><li><i class="blue"></i>created for the team-mates</li><li><i class="orange"></i>really scored</li></ul><svg data-chart="short"></svg></figure>
+    </div>
+    <details><summary>The numbers in these charts</summary><div class="scroll" id="tbl-charts"></div></details>
+  </section>
+
+  <section class="text wide">
+    <h2>Every extra man counts</h2>
+    <p>Points really scored in a possession when the player with the ball runs at the basket, by who is on the basket's side of the line, him included. The average possession brings 1.04. Stronger blue is more points, and an outline marks more attackers than defenders.</p>
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+    <p class="note">The strip is at least 6 ft wide. The small number is how many possessions a cell is based on. Three on none is only 35, and four on none has 2, so it is left out.</p>
+  </section>
+
+  <section class="who">
+    <h2>Who creates the most</h2>
+    <p class="intro">74 players opened at least 250 wide strips. To the right: how often a player opens one. Up: what each one adds to the best shot behind it. The size of a dot is the total in a game. DeMar DeRozan and Reggie Jackson lead with 2.7 points a game.</p>
+    <svg id="players" role="img" aria-label="Scatter plot of 74 players. The same numbers are in the table below."></svg>
+    <details><summary>All 74 players in a table</summary><div class="scroll" id="tbl-players"></div></details>
+  </section>
+
+  <section class="text">
+    <h2>What it does not say</h2>
+    <p>This is half a season, the only part that is public, and the measure was developed on the same games. It describes what happened on the floor and is not an experiment. Potential is not points scored, and it is not a forecast. Teams take many more threes today, so the numbers should be checked on new seasons.</p>
+    <p>Only the player with the ball gets credit here. A great shooter who never touches the ball also holds a defender in place, and that is the next step.</p>
+    <p class="end"><a href="https://github.com/Liranatt/beyond-gravity">The code</a> makes every number and figure of the paper. The tracking data are public but belong to the NBA, so the repository downloads them and does not include them. This is independent work, not connected to the NBA.</p>
+  </section>
+</main>
+<footer><a href="/">Back to the home page</a></footer>
+<div id="tip" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="play.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>

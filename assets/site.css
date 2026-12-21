@@ -1,0 +1,45 @@
+/* Shared by the home page, /nba/ and /polymarket/. */
+:root {
+  --bg: #ffffff; --raise: #f4f6f8; --line: #dfe4e8; --ink: #0c1116; --ink-2: #434c55; --ink-3: #67717b;
+  --blue: #2a78d6; --orange: #d9622b; --strip: #e4eefb; --link: #1c62b9;
+  --health: #c2410c; --money: #2f62ff; --study: #00866c; --health-b: #ff6a3d; --money-b: #2f62ff; --study-b: #19c9a3;
+  --font: "Archivo", "Segoe UI", system-ui, sans-serif; --r: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e11; --raise: #14191e; --line: #272e35; --ink: #eef2f5; --ink-2: #b3bcc4; --ink-3: #8b959e;
+    --blue: #4a94ec; --orange: #e8743b; --strip: #13263d; --link: #7db4f5;
+    --health: #ff8a5b; --money: #7d9bff; --study: #2ee6bf; --health-b: #ff6a3d; --money-b: #6d8dff; --study-b: #19e0b5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e11; --raise: #14191e; --line: #272e35; --ink: #eef2f5; --ink-2: #b3bcc4; --ink-3: #8b959e;
+  --blue: #4a94ec; --orange: #e8743b; --strip: #13263d; --link: #7db4f5;
+  --health: #ff8a5b; --money: #7d9bff; --study: #2ee6bf; --health-b: #ff6a3d; --money-b: #6d8dff; --study-b: #19e0b5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.08; }
+p { margin: 0; }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.theme { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; flex: none; }
+.theme:hover { color: var(--ink); border-color: var(--ink-3); }
+/* court drawings (assets/strip.js) */
+.court { display: block; width: 100%; height: auto; }
+.court .wall { fill: none; stroke: var(--ink-3); stroke-width: .16; }
+.court .mark { fill: none; stroke: var(--line); stroke-width: .2; }
+.court .rim { fill: none; stroke: var(--orange); stroke-width: .2; }
+.court .band { fill: var(--strip); }
+.court .cut { stroke: var(--blue); stroke-width: .22; stroke-dasharray: 1 .6; }
+.court .off { fill: var(--blue); stroke: var(--bg); stroke-width: .25; }
+.court .off.ball { fill: var(--ink); }
+.court .def { stroke: var(--orange); stroke-width: .42; stroke-linecap: round; }
+.court text { font: 600 1.55px var(--font); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: .45; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

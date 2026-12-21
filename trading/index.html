@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantitative Trading System — Liran Attar</title>
-  <meta name="description" content="Information-Diffusion-Lag: a CEM-optimized, walk-forward event-driven strategy trading a live IBKR paper account. Full live dashboard included." />
+  <meta name="description" content="Information-Diffusion-Lag: a CEM-optimized, walk-forward event-driven strategy that traded an IBKR paper account until December 2026." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -49,8 +49,7 @@
     .hero{padding:56px 0 30px}
     .eyebrow{display:inline-flex; align-items:center; gap:8px; font:700 11px/1 var(--num); letter-spacing:.14em;
       text-transform:uppercase; color:var(--brand); background:var(--brandsoft); padding:7px 12px; border-radius:20px}
-    .eyebrow .d{width:7px; height:7px; border-radius:50%; background:var(--up); box-shadow:0 0 9px var(--up); animation:pulse 1.8s infinite}
-    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .eyebrow .d{width:7px; height:7px; border-radius:50%; background:#b8730c}
     h1{font-size:clamp(30px,5vw,46px); font-weight:800; letter-spacing:-.03em; line-height:1.05; margin:20px 0 14px}
     .lede{font-size:clamp(15px,2vw,18px); color:var(--ink2); max-width:760px; line-height:1.7}
     .lede em{font-style:normal; color:var(--brand); font-weight:600}
@@ -98,18 +97,6 @@
     .sec h2{font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-.02em; margin-top:10px}
     .sec p{color:var(--ink2); max-width:760px; margin-top:8px; font-size:14.5px}
 
-    /* ── dashboard embed ── */
-    .frameWrap{background:var(--card); border:1px solid var(--line2); border-radius:16px; box-shadow:var(--shadow);
-      overflow:hidden; margin-top:18px}
-    .frameBar{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px;
-      border-bottom:1px solid var(--line); background:#fbfcfe}
-    .frameBar .lhs{display:flex; align-items:center; gap:10px; font:600 12.5px/1 var(--font); color:var(--ink2)}
-    .dots{display:flex; gap:6px} .dots i{width:11px; height:11px; border-radius:50%; display:inline-block}
-    .snapnote{font:600 11px/1 var(--num); color:var(--mut); background:#f1f3f8; padding:6px 10px; border-radius:20px}
-    iframe.dash{width:100%; height:1480px; border:0; display:block; background:#eef1f6}
-    @media(max-width:760px){iframe.dash{height:1180px}}
-    .caption{color:var(--mut); font-size:12.5px; margin-top:12px; line-height:1.6}
-
     footer{margin-top:60px; border-top:1px solid var(--line2); padding:34px 0; text-align:center; color:var(--faint); font-size:13px}
     footer a{color:var(--brand); text-decoration:none}
   </style>
@@ -118,7 +105,6 @@
   <nav>
     <a href="/" class="back"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> liranattar.dev</a>
     <div class="nav-r">
-      <a href="https://dashboard.liranattar.dev" target="_blank" rel="noopener" class="ghost"><i data-lucide="external-link" style="width:14px;height:14px"></i> Open live dashboard</a>
       <a href="https://github.com/Liranatt/Information-Diffusion-Lag" target="_blank" rel="noopener" class="solid"><i data-lucide="github" style="width:14px;height:14px"></i> Source</a>
     </div>
   </nav>
@@ -126,14 +112,14 @@
   <div class="wrap">
     <!-- HERO -->
     <header class="hero">
-      <span class="eyebrow"><span class="d"></span>Live · trading 24/7 on IBKR paper</span>
+      <span class="eyebrow"><span class="d"></span>Paused since December 2026 · ran on IBKR paper</span>
       <h1>Quantitative Trading System</h1>
       <p class="lede">
         <em>Information-Diffusion-Lag</em> — a rule-based event strategy that exploits a simple asymmetry:
         when a <strong>Polymarket</strong> prediction market snaps on a catalyst (say, an earnings beat),
         the mapped stock often re-prices <em>more slowly</em>. The policy is optimized with the
         <em>Cross-Entropy Method</em>, validated on a leakage-safe held-out test window, sized with
-        half-Kelly, and it runs hourly against a real IBKR paper account.
+        half-Kelly, and it ran hourly against a real IBKR paper account until December 2026.
       </p>
       <div class="tags">
         <span class="tag">Python · asyncio</span>
@@ -199,26 +185,12 @@
       <div class="tier"><div class="b">T4</div><div class="t">Event priority</div><div class="x">An allocation mode that prioritizes event-driven positions over the passive benchmark when deploying capital.</div></div>
     </div>
 
-    <!-- LIVE DASHBOARD -->
+    <!-- DASHBOARD -->
     <div class="sec">
-      <div class="kick">The system, live</div>
-      <h2>Live operations dashboard</h2>
-      <p>A read-only FastAPI dashboard runs alongside the trader on a private server, streaming NAV vs. passive, allocation, per-position probability &amp; stock run-up since T0, half-Kelly sizing, real IB commission + slippage, the walk-forward folds, and the tracked-market watchlist. Embedded below is the <strong>live dashboard itself</strong>, served straight from <span class="num">dashboard.liranattar.dev</span> — all four tabs are interactive.</p>
+      <div class="kick">The system at work</div>
+      <h2>Operations dashboard</h2>
+      <p>A read-only FastAPI dashboard ran next to the trader on my home server. It showed NAV vs. passive, allocation, per-position probability &amp; stock run-up since T0, half-Kelly sizing, real IB commission + slippage, the walk-forward folds, and the tracked-market watchlist. The trader and the dashboard have been switched off since December 2026.</p>
     </div>
-    <div class="frameWrap">
-      <div class="frameBar">
-        <div class="lhs">
-          <span class="dots"><i style="background:#f43f5e"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></span>
-          CEM · live paper-trading dashboard
-        </div>
-        <span class="snapnote" style="color:#10b981">● live · dashboard.liranattar.dev</span>
-      </div>
-      <iframe class="dash" src="https://dashboard.liranattar.dev" title="CEM live paper-trading dashboard" loading="lazy"></iframe>
-    </div>
-    <p class="caption">
-      This is a live system trading a real IBKR paper account 24/7, served from my home server through a Cloudflare tunnel. Open it
-      <a href="https://dashboard.liranattar.dev" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none;font-weight:600">fullscreen ↗</a>.
-    </p>
   </div>
 
   <footer>

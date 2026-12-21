@@ -5,21 +5,25 @@ Welcome to my developer portfolio! This repository is organized as a multi-proje
 ## Structure
 
 ```
-/                # Root: Main portfolio landing page (index.html)
-|-- CNAME        # Custom domain for GitHub Pages
+/                # Landing page (index.html): projects on one side, my sites on the other
+|-- assets/      # Shared style (site.css, and study.css for the two research pages), strip.js for the NBA study, images
+|-- nba/         # "Who opened the shot?": three real plays, the charts and the players of the NBA study
+|-- polymarket/  # "Cliques, not networks": the contract graph and the results of the graph-network study
+|-- trading/     # Information-Diffusion-Lag case study and strategy report (paused since December 2026)
 |-- gps/         # Visual GPS Localization project (all original files)
-|-- garmin/      # Garmin Health Intelligence project
-|-- .git/        # Git repository (do not delete)
+|-- garmin/      # Garmin Health Intelligence archive, February-March 2026 (reads its data from a Heroku service)
+|-- CNAME        # Custom domain for GitHub Pages
 ```
 
 ### Details
-- **index.html** (root): My personal landing page, styled with Tailwind CSS and Lucide Icons. Features project cards for easy navigation.
-- **gps/**: Contains all files and assets for the Visual GPS Localization project (originally the entire repo content).
-- **garmin/**: Contains the Garmin Health Intelligence project page, including a live system status badge and launch button.
-- **CNAME**: Keeps the custom domain (liranattar.dev) mapped to this site.
+- Plain HTML, CSS and JavaScript, no build step. To look at it locally: `python -m http.server` in this folder.
+- The sites on the right (Health, Money, Study) are private and run on my home server, not from this repository.
+  The landing page only reads a cookie that says whether this device is signed in (`la_in`), and it holds no secret.
+- `nba/data.js` and `polymarket/data.js` hold only the numbers that the pages draw. The code of the NBA study is in
+  [beyond-gravity](https://github.com/Liranatt/beyond-gravity).
+- `assets/grains.jpg` is an output of [GrainLens](https://github.com/Liranatt/GrainLens). The micrograph is from the UHCS dataset.
 
 ## Notes
-- All internal links and image paths have been updated to reflect the new structure.
 - Do **not** delete or move the `.git` or `CNAME` files from the root.
 
 ---

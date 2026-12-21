@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Cliques, not networks | Liran Attar</title>
+<meta name="description" content="Six kinds of graph model looked for the network behind a prediction market. None beat a simple baseline, and the reason was printed on the contracts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/study.css">
+<script src="/assets/strip.js"></script>
+<style>
+  #graph { display: block; width: 100%; height: auto; overflow: visible; }
+  #graph line { stroke: var(--ink-3); stroke-opacity: .3; stroke-width: .2; } #graph line.near { stroke: var(--orange); stroke-opacity: .85; stroke-width: .35; } #graph line.far { stroke: var(--blue); stroke-opacity: .4; }
+  #graph circle { fill: var(--ink-3); fill-opacity: .45; stroke: var(--bg); stroke-width: .4; } #graph .tap { fill: transparent; stroke: none; cursor: pointer; }
+  #graph circle.me { fill: var(--ink); fill-opacity: 1; } #graph circle.near { fill: var(--orange); fill-opacity: 1; } #graph circle.far { fill: var(--blue); fill-opacity: 1; }
+  .key b { width: 11px; height: 11px; border-radius: 50%; } .grid { margin-bottom: 0; }
+  .ref { stroke: var(--ink-3); stroke-width: 1; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/">Liran Attar</a>
+  <button class="theme" style="margin-left:auto" aria-label="Switch between light and dark" title="Light or dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+</header>
+
+<main>
+  <section class="top">
+    <h1>Cliques, not networks</h1>
+    <p class="lede">Which prediction market moves which? I recorded Polymarket every minute and let six kinds of graph model look for the network behind it. None beat a simple baseline, and the reason was printed on the contracts.</p>
+    <p class="by">Course project in Learning on Graphs, Ben-Gurion University, 2026.</p>
+  </section>
+
+  <section aria-label="The graph">
+    <div class="tabs" role="group" aria-label="Graph">
+      <button type="button" data-g="real" aria-pressed="true">The real links</button>
+      <button type="button" data-g="mixed" aria-pressed="false">The same links, shuffled</button>
+    </div>
+    <div class="stage">
+      <svg id="graph" role="img" aria-label="73 contracts in 11 questions, and the links between them"></svg>
+      <div class="read">
+        <div class="width"><b id="more">0</b></div>
+        <p class="count" id="count"></p>
+        <p id="story"></p>
+        <p class="hint">Choose any contract.</p>
+        <ul class="key"><li><b style="background:var(--ink)"></b>the contract</li><li><b style="background:var(--orange)"></b>one step away</li><li><b style="background:var(--blue)"></b>two steps away</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="text">
+    <h2>Why a graph network has nothing to do here</h2>
+    <p>Every dot is a contract, for example one range of the inflation rate. Contracts of one question are linked, because only one of them can pay. That makes every question a closed block, and no link leaves it.</p>
+    <p>A graph network gains when it passes messages: my neighbour tells me what its neighbours told it. Here my neighbours' neighbours are already my neighbours, so a second layer meets nobody new. All that is left of the messages is one number, the sum over the question.</p>
+  </section>
+
+  <section class="charts">
+    <h2>What the models said</h2>
+    <p class="intro">The models did not know this. They were free to choose their own graph, and they kept answering the same thing: everyone counts the same.</p>
+    <div class="grid">
+      <figure><h3>More neighbours is always better</h3><p>One model could choose who to listen to. It did best with no choice at all, as the average of everyone. The 16 neighbours it did choose got almost equal weights.</p><svg id="c-top" viewBox="0 0 480 280" role="img" aria-label="Score by number of neighbours allowed"></svg></figure>
+      <figure><h3>Six models, no winner</h3><p>Each model against the simplest rule that does the same job, on that experiment's own score. None is ahead by more than the spread between restarts.</p><svg id="c-six" viewBox="0 0 480 280" role="img" aria-label="Score of six models minus their baselines"></svg></figure>
+    </div>
+    <figure style="margin-top:56px;max-width:580px"><h3>One average is enough</h3><p>One contract is hidden, and the model sees how the others changed in the last minutes. It guesses the change in the hidden order book. Adding the average of its question helps in both recordings. Message passing in its place does not do better.</p>
+      <ul class="key"><li><b style="background:var(--ink-3)"></b>the contract alone</li><li><b style="background:var(--orange)"></b>with the average of its question</li><li><b style="background:var(--blue)"></b>with message passing</li></ul>
+      <svg id="c-lad" viewBox="0 0 480 252" role="img" aria-label="R squared of three models in two recordings"></svg></figure>
+    <details><summary>The numbers in these charts</summary><div class="scroll" id="tables"></div></details>
+  </section>
+
+  <section class="text">
+    <h2>What it does not say</h2>
+    <p>The graph above is one recording window with 73 contracts, and the second has 53. This shows that links inside a question carry no more than its average. It does not show that markets never move each other.</p>
+    <p>The data are my own: a collector on a cloud server read the prices and the order books every 60 seconds, about 45 million rows in all.</p>
+  </section>
+</main>
+<footer><a href="/">Back to the home page</a></footer>
+<script src="data.js"></script>
+<script src="cliques.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
