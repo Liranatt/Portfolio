@@ -11,7 +11,6 @@ Welcome to my developer portfolio! This repository is organized as a multi-proje
 |-- polymarket/  # "Cliques, not networks": the contract graph and the results of the graph-network study
 |-- trading/     # Information-Diffusion-Lag case study and strategy report (paused since December 2026)
 |-- gps/         # Visual GPS Localization project (all original files)
-|-- garmin/      # Garmin Health Intelligence archive, February-March 2026 (reads its data from a Heroku service)
 |-- CNAME        # Custom domain for GitHub Pages
 ```
 
