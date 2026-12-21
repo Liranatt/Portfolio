@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Liran Attar</title>
-<meta name="description" content="Liran Attar, MSc student in computer science at Ben-Gurion University. Neural networks on graphs, covariance maps of language models, and side projects.">
+<meta name="description" content="Liran Attar, MSc student in computer science at Ben-Gurion University. Research on covariance maps in LLMs, and side projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
@@ -48,11 +48,6 @@
   .bars div + div { margin-top: 14px; } .bars b { float: right; color: var(--ink); font-weight: 700; }
   .bars i { display: block; height: 14px; margin-top: 6px; border-radius: 0 4px 4px 0; background: var(--ink-3); } .bars .us i { background: var(--blue); }
   .bars small { display: block; margin-top: 16px; color: var(--ink-3); font-size: 13.5px; line-height: 1.45; }
-  .flow { margin: 0; padding: 20px; list-style: none; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
-  .flow li { position: relative; padding: 0 0 18px 26px; } .flow li:last-child { padding-bottom: 0; }
-  .flow li::before { content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
-  .flow li:not(:last-child)::after { content: ""; position: absolute; left: 4.25px; top: 19px; bottom: 0; width: 1.5px; background: var(--line); }
-  .flow b { display: block; color: var(--ink); }
   .work h2:not(:first-child) { margin-top: 56px; }
   .thesis { margin-top: 14px; padding: clamp(22px, 2.6vw, 36px); border-radius: 20px; background: var(--raise); }
   .thesis .kind { font-size: 14.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
@@ -80,7 +75,7 @@
 <div class="page">
   <header class="intro">
     <h1>Liran Attar</h1>
-    <p>MSc student in computer science at Ben-Gurion University. I research neural networks on graphs, and right now I focus on learning from covariance maps of LLMs. I like to take complex math, put it into code, and experiment to see how I can benefit from it.</p>
+    <p>MSc student in computer science at Ben-Gurion University. I research covariance maps in LLMs. I like to take complex math, put it into code, and experiment to see how it works.</p>
     <nav class="links" aria-label="Contact">
       <a href="https://github.com/Liranatt">GitHub</a>
       <a href="https://www.linkedin.com/in/liran-attar/">LinkedIn</a>
@@ -103,7 +98,7 @@
     <h2>Research</h2>
     <article class="thesis">
       <div class="kind">MSc thesis, in progress</div>
-      <h3>Learning from covariance maps of LLMs</h3>
+      <h3>Learning from covariance maps in LLMs</h3>
       <p>At every layer of a language model, a covariance map shows how the words of the text relate to each other inside the model. The model stays frozen, and I study what can be learned from its maps. The first test is early exit: knowing that the answer is ready, and stopping before the last layer.</p>
     </article>
     <article class="item">
@@ -112,7 +107,7 @@
         <div class="kind">Learning on Graphs course project, 2026</div>
         <h3><a href="/polymarket/">Cliques, not networks</a></h3>
         <p>Which prediction market moves which? I recorded Polymarket every minute and let six kinds of graph model look for the network behind it. None beat a simple baseline, and the reason was printed on the contracts.</p>
-        <div class="links"><a href="/polymarket/">See the graph</a></div>
+        <div class="links"><a href="/polymarket/">See the graph</a><a href="/polymarket/cliques-not-networks.pdf">Paper</a></div>
       </div>
     </article>
     <article class="item" id="nba">
@@ -139,27 +134,6 @@
       </div>
     </article>
     <article class="item">
-      <a class="shot" href="https://github.com/Liranatt/GrainLens" tabindex="-1" aria-hidden="true"><img src="/assets/grains.jpg" width="645" height="421" alt="" loading="lazy"></a>
-      <div>
-        <div class="kind">With a materials engineering student</div>
-        <h3><a href="https://github.com/Liranatt/GrainLens">GrainLens</a></h3>
-        <p>Finds the grains in electron microscope images of steel and measures each one: its area, its shape, and how the sizes spread. I wrote the image processing and the viewer. In this image, from the public UHCS dataset, it counted 143 grains.</p>
-        <div class="links"><a href="https://github.com/Liranatt/GrainLens">Code</a></div>
-      </div>
-    </article>
-    <article class="item">
-      <div class="shot"><ol class="flow">
-        <li><b>The watch</b>Sleep, heart rate, HRV, workouts</li>
-        <li><b>The math, in code</b>Baselines, sleep score, training load</li>
-        <li><b>The model, last</b>It explains numbers that were already checked</li></ol></div>
-      <div>
-        <div class="kind">Runs every day, behind my Health site</div>
-        <h3><a href="https://github.com/Liranatt/garmin-project">Garmin Health Intelligence</a></h3>
-        <p>I wanted to use my own Garmin data and not just look at summaries, so I built a pipeline that computes the metrics from scratch. Every number is calculated and validated before a language model sees it.</p>
-        <div class="links"><a href="https://github.com/Liranatt/garmin-project">Code</a></div>
-      </div>
-    </article>
-    <article class="item">
       <a class="shot" href="/gps/GPS_PRESENTATION.html" tabindex="-1" aria-hidden="true"><img src="/assets/campus.jpg" width="900" height="479" alt="" loading="lazy"></a>
       <div>
         <div class="kind">Deep Learning course project</div>
@@ -175,7 +149,6 @@
       <li><a href="https://github.com/Liranatt/key_value_DB">Key-value store in C++</a>In memory and thread-safe, with its own TCP server and a log that brings the data back after a restart.</li>
       <li><a href="https://github.com/Liranatt/fin-briefing">Daily finance briefing</a>The collectors, the number checks and the podcast behind my Money site.</li>
       <li><a href="https://github.com/Liranatt/study-briefing">Study pipeline</a>Collects the course material and builds the knowledge base behind my Study site.</li>
-      <li><a href="https://github.com/Liranatt/XBRL-Statement-Parser">XBRL parser</a>Rebuilds income statements and balance sheets from raw SEC filings.</li>
       <li><a href="https://github.com/Liranatt/flights_to_email">Flight deals by email</a>Searches round trips every week, ranks them by price and duration, and emails the best.</li>
     </ul>
   </main>

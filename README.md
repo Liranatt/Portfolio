@@ -21,7 +21,6 @@ Welcome to my developer portfolio! This repository is organized as a multi-proje
   The landing page only reads a cookie that says whether this device is signed in (`la_in`), and it holds no secret.
 - `nba/data.js` and `polymarket/data.js` hold only the numbers that the pages draw. The code of the NBA study is in
   [beyond-gravity](https://github.com/Liranatt/beyond-gravity).
-- `assets/grains.jpg` is an output of [GrainLens](https://github.com/Liranatt/GrainLens). The micrograph is from the UHCS dataset.
 
 ## Notes
 - Do **not** delete or move the `.git` or `CNAME` files from the root.
