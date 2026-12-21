@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Where was this photo taken? | Liran Attar</title>
+<meta name="description" content="A neural network that finds where on the Ben-Gurion University campus a photo was taken, with a mean error of 5.24 metres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/study.css">
+<script src="/assets/strip.js"></script>
+<style>
+  .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 30px; } .shots img, .map img { display: block; width: 100%; height: auto; border-radius: var(--r); } .shots figcaption, .map figcaption { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+  .map { margin-top: 30px; max-width: 900px; } @media (max-width: 860px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="/">Liran Attar</a>
+  <a class="code" href="https://github.com/Liranatt/Campus-GPS-Project">Code on GitHub</a>
+  <button class="theme" aria-label="Switch between light and dark" title="Light or dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+</header>
+
+<main>
+  <section class="top">
+    <h1>Where was this photo taken?</h1>
+    <p class="lede">Give the network one photo from the Ben-Gurion University campus and it answers with coordinates. No satellites, only what the camera sees. On photos it had never seen, it was wrong by 5.24 metres on average.</p>
+    <p class="by">Deep learning course project by Liran Attar and Tom Mimran, January 2026. <a href="https://huggingface.co/spaces/liranatt/GPU_Modell_Liran_and_Tom">Try the demo</a> or <a href="/FINAL_GPS_PROJECT%20(3).pdf">read the paper</a>.</p>
+  </section>
+
+  <section>
+    <h2>One place, four directions</h2>
+    <p class="intro">We photographed the campus ourselves, 3,646 photos in all. At each stop we turned around and took a photo in every direction, so four very different pictures share one location. The network has to learn the place and not one view of it.</p>
+    <div class="shots"><figure><img src="/gps/web/n.jpg" width="900" height="675" alt="Campus photo: a long concrete building behind olive trees"><figcaption>North</figcaption></figure><figure><img src="/gps/web/e.jpg" width="900" height="675" alt="Campus photo: olive trees close to the camera"><figcaption>East</figcaption></figure><figure><img src="/gps/web/s.jpg" width="900" height="675" alt="Campus photo: a concrete building with rows of windows"><figcaption>South</figcaption></figure><figure><img src="/gps/web/w.jpg" width="900" height="675" alt="Campus photo: a building corner and a palm tree"><figcaption>West</figcaption></figure></div>
+  </section>
+
+  <section class="text">
+    <h2>How far off it is</h2>
+    <div class="grid">
+      <figure><h3>Most answers are within a few metres</h3><p>Share of test photos that landed within each distance. The worst miss was about 90 metres.</p><svg viewBox="0 40 480 140" role="img" aria-label="Share of test photos by distance from the true place"><line class="ax zero" x1="8" x2="470" y1="150" y2="150"/><line class="ax" x1="8" x2="8" y1="150" y2="156"/><text class="tick" x="8" y="174" text-anchor="middle">0 m</text><line class="ax" x1="108" x2="108" y1="150" y2="156"/><text class="tick" x="108" y="174" text-anchor="middle">5 m</text><line class="ax" x1="208" x2="208" y1="150" y2="156"/><text class="tick" x="208" y="174" text-anchor="middle">10 m</text><line class="ax" x1="308" x2="308" y1="150" y2="156"/><text class="tick" x="308" y="174" text-anchor="middle">15 m</text><line class="ax" x1="408" x2="408" y1="150" y2="156"/><text class="tick" x="408" y="174" text-anchor="middle">20 m</text><line class="c1" stroke-width="2" x1="88.2" x2="88.2" y1="150" y2="106"/><circle class="pt f1" cx="88.2" cy="150" r="6"/><text class="val" x="88.2" y="98" text-anchor="middle">half</text><line class="c1" stroke-width="2" x1="115.0" x2="115.0" y1="150" y2="66"/><circle class="pt f1" cx="115.0" cy="150" r="6"/><text class="val" x="115.0" y="58" text-anchor="middle">75%</text><line class="c1" stroke-width="2" x1="212.4" x2="212.4" y1="150" y2="106"/><circle class="pt f1" cx="212.4" cy="150" r="6"/><text class="val" x="212.4" y="98" text-anchor="middle">95%</text><line class="c1" stroke-width="2" x1="408.0" x2="408.0" y1="150" y2="106"/><circle class="pt f1" cx="408.0" cy="150" r="6"/><text class="val" x="408.0" y="98" text-anchor="middle">98.2%</text></svg></figure>
+      <figure><h3>Altered photos are much harder</h3><p>Mean error in metres on normal photos and on photos that were rotated, tilted and recoloured.</p><svg viewBox="0 0 480 232" role="img" aria-label="Mean error in metres of four models on normal and on altered photos"><text class="axt" x="0" y="29">Our model</text><path class="f1" d="M118 8h62.2a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-62.2z"/><text class="val" x="191.2" y="20.5">5.2</text><path class="f2" d="M118 25h255.1a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-255.1z"/><text class="val" x="384.1" y="37.5">20.5</text><text class="axt" x="0" y="85">EfficientNet-B0</text><path class="f1" d="M118 64h68.2a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-68.2z"/><text class="val" x="197.2" y="76.5">5.7</text><path class="f2" d="M118 81h303.7a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-303.7z"/><text class="val" x="432.7" y="93.5">24.3</text><text class="axt" x="0" y="141">ConvNeXt-Tiny</text><path class="f1" d="M118 120h117.6a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-117.6z"/><text class="val" x="246.6" y="132.5">9.6</text><path class="f2" d="M118 137h177.4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-177.4z"/><text class="val" x="306.4" y="149.5">14.3</text><text class="axt" x="0" y="197">ResNet18</text><path class="f1" d="M118 176h139.3a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-139.3z"/><text class="val" x="268.3" y="188.5">11.3</text><path class="f2" d="M118 193h304.2a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-304.2z"/><text class="val" x="433.2" y="205.5">24.4</text></svg><ul class="key"><li><i class="blue"></i>normal photos</li><li><i class="orange"></i>altered photos</li></ul></figure>
+    </div>
+    <p>ConvNeXt starts out worse but loses the least when the photos change. If the camera or the light cannot be controlled, it may be the better choice.</p>
+    <figure class="map"><img src="/gps/web/map.jpg" width="1600" height="853" alt="Campus map with a dot for each test photo, green for a small error and red for an error of 20 metres" loading="lazy"><figcaption>Every test photo on the campus map, from green (no error) to red (20 metres or more). Buildings with their own look are easy. Repeating facades and heavy trees are where it gets lost.</figcaption></figure>
+  </section>
+
+  <section class="text">
+    <h2>What made the difference</h2>
+    <ol class="steps">
+      <li><b>Measure in metres.</b> The network is trained on the real distance on the ground between its answer and the truth (the haversine distance).</li>
+      <li><b>Start from a trained network.</b> EfficientNet-B0 already knows how to look at pictures. We replaced its last part with a small one that gives two numbers.</li>
+      <li><b>Collect enough photos.</b> With half of the data the error grew by 68%.</li>
+    </ol>
+    <p>We also tried to match photos by hand-made key points (SIFT). It was slower and no more accurate, so we dropped it.</p>
+    <p>All the photos were taken in dry weather and in daylight. Night, rain and other seasons were not tested. The network also cannot say when it is unsure, and that is what we would add next.</p>
+  </section>
+</main>
+<footer><a href="/">Back to the home page</a></footer>
+</body>
+</html>

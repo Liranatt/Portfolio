@@ -1,202 +1,66 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quantitative Trading System — Liran Attar</title>
-  <meta name="description" content="Information-Diffusion-Lag: a CEM-optimized, walk-forward event-driven strategy that traded an IBKR paper account until December 2026." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    :root{
-      --bg:#eef1f6; --card:#ffffff; --ink:#0f1729; --ink2:#334155; --mut:#7b8698; --faint:#aab4c4;
-      --line:#eceff4; --line2:#e2e7ef;
-      --brand:#6d5efc; --brand2:#8b7bff; --brandsoft:#efedff;
-      --up:#10b981; --down:#f43f5e; --amber:#f59e0b; --sky:#38bdf8;
-      --shadow:0 1px 2px rgba(16,24,40,.05), 0 10px 30px -12px rgba(16,24,40,.14);
-      --font:"Inter","Segoe UI Variable","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      --num:"JetBrains Mono","Roboto Mono","IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
-      --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
-    }
-    *{box-sizing:border-box; margin:0; padding:0}
-    html,body{margin:0}
-    body{background:var(--bg); color:var(--ink);
-      font:15px/1.6 var(--font); -webkit-font-smoothing:antialiased; font-feature-settings:"kern" 1}
-    a{color:inherit}
-    .num{font-family:var(--num); font-variant-numeric:tabular-nums}
-    .up{color:var(--up)} .down{color:var(--down)} .mut{color:var(--mut)}
-
-    /* ── top nav ── */
-    nav{position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
-      gap:12px; padding:12px 26px; background:rgba(255,255,255,.82); backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--line2)}
-    .back{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:13.5px; color:var(--ink2);
-      text-decoration:none; padding:8px 12px; border-radius:9px; transition:.16s}
-    .back:hover{background:#f5f6fa; color:var(--brand)}
-    .nav-r{display:flex; align-items:center; gap:8px}
-    .ghost{display:inline-flex; align-items:center; gap:7px; font:600 12.5px/1 var(--font); color:var(--ink2);
-      text-decoration:none; padding:9px 13px; border-radius:9px; border:1px solid var(--line2); background:#fff; transition:.16s}
-    .ghost:hover{background:#f8f9fc; border-color:#d6dbe6; transform:translateY(-1px)}
-    .solid{display:inline-flex; align-items:center; gap:7px; font:600 12.5px/1 var(--font); color:#fff;
-      text-decoration:none; padding:9px 14px; border-radius:9px; background:linear-gradient(135deg,var(--brand),var(--brand2));
-      box-shadow:0 8px 20px -8px rgba(109,94,252,.6); transition:.18s}
-    .solid:hover{filter:brightness(1.05); transform:translateY(-1px)}
-
-    /* ── layout ── */
-    .wrap{max-width:1200px; margin:0 auto; padding:0 26px}
-    .hero{padding:56px 0 30px}
-    .eyebrow{display:inline-flex; align-items:center; gap:8px; font:700 11px/1 var(--num); letter-spacing:.14em;
-      text-transform:uppercase; color:var(--brand); background:var(--brandsoft); padding:7px 12px; border-radius:20px}
-    .eyebrow .d{width:7px; height:7px; border-radius:50%; background:#b8730c}
-    h1{font-size:clamp(30px,5vw,46px); font-weight:800; letter-spacing:-.03em; line-height:1.05; margin:20px 0 14px}
-    .lede{font-size:clamp(15px,2vw,18px); color:var(--ink2); max-width:760px; line-height:1.7}
-    .lede em{font-style:normal; color:var(--brand); font-weight:600}
-    .tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:22px}
-    .tag{font:600 12px/1 var(--font); color:var(--ink2); background:#fff; border:1px solid var(--line2);
-      padding:7px 12px; border-radius:20px}
-
-    /* ── KPI strip ── */
-    .kpis{display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin:34px 0 8px}
-    @media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
-    .kpi{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 16px; box-shadow:var(--shadow)}
-    .kpi .k{font-size:11px; font-weight:600; color:var(--mut); text-transform:uppercase; letter-spacing:.05em}
-    .kpi .v{font:800 24px/1.1 var(--num); letter-spacing:-.02em; margin-top:9px}
-    .kpi .s{font-size:11px; color:var(--faint); margin-top:5px}
-
-    /* ── explainer cards ── */
-    .grid{display:grid; gap:16px; margin:14px 0}
-    .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr}
-    @media(max-width:900px){.g3,.g2{grid-template-columns:1fr}}
-    .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 22px; box-shadow:var(--shadow)}
-    .card h3{font-size:12px; font-weight:700; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
-      display:flex; align-items:center; gap:8px}
-    .card h3 .ic{width:30px; height:30px; border-radius:8px; display:grid; place-items:center; color:#fff; flex-shrink:0;
-      background:linear-gradient(135deg,var(--brand),var(--brand2)); box-shadow:0 6px 14px -4px rgba(109,94,252,.5)}
-    .card p{color:var(--ink2); font-size:14px; line-height:1.72; margin-bottom:10px}
-    .card p:last-child{margin-bottom:0}
-    .term{font-weight:700; color:var(--brand)}
-    .formula{display:inline-block; font:700 15px/1.6 var(--math); background:#f8f9fc; border:1px solid var(--line);
-      border-radius:8px; padding:5px 10px; color:var(--ink); margin-top:4px}
-
-    /* ── tiers ── */
-    .tiers{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:14px 0}
-    @media(max-width:900px){.tiers{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:520px){.tiers{grid-template-columns:1fr}}
-    .tier{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:var(--shadow)}
-    .tier .b{width:38px; height:38px; border-radius:10px; display:grid; place-items:center; color:#fff; font:800 14px/1 var(--num);
-      background:linear-gradient(135deg,var(--brand),var(--brand2)); margin-bottom:12px}
-    .tier .t{font-weight:800; font-size:14px; margin-bottom:5px}
-    .tier .x{font-size:13px; color:var(--ink2); line-height:1.6}
-
-    /* ── section heading ── */
-    .sec{margin:46px 0 6px}
-    .sec .kick{font:700 11px/1 var(--num); letter-spacing:.14em; text-transform:uppercase; color:var(--mut)}
-    .sec h2{font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-.02em; margin-top:10px}
-    .sec p{color:var(--ink2); max-width:760px; margin-top:8px; font-size:14.5px}
-
-    footer{margin-top:60px; border-top:1px solid var(--line2); padding:34px 0; text-align:center; color:var(--faint); font-size:13px}
-    footer a{color:var(--brand); text-decoration:none}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Information-Diffusion-Lag | Liran Attar</title>
+<meta name="description" content="A trading strategy that reads prediction-market odds, buys the stocks that should react, and leaves before the event is decided.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/study.css">
+<script src="/assets/strip.js"></script>
 </head>
 <body>
-  <nav>
-    <a href="/" class="back"><i data-lucide="arrow-left" style="width:16px;height:16px"></i> liranattar.dev</a>
-    <div class="nav-r">
-      <a href="https://github.com/Liranatt/Information-Diffusion-Lag" target="_blank" rel="noopener" class="solid"><i data-lucide="github" style="width:14px;height:14px"></i> Source</a>
+<header class="bar">
+  <a href="/">Liran Attar</a>
+  <a class="code" href="https://github.com/Liranatt/Information-Diffusion-Lag">Code on GitHub</a>
+  <button class="theme" aria-label="Switch between light and dark" title="Light or dark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+</header>
+
+<main>
+  <section class="top">
+    <h1>Slow stocks, fast odds</h1>
+    <p class="lede">When something is about to happen, the odds on a prediction market move first. A stock that depends on the event can take days to follow. Information-Diffusion-Lag buys in that gap and sells the day before the event is decided.</p>
+    <p class="by">By Liran Attar, 2026. It ran on an Interactive Brokers paper account, with no real money, and has been paused since December 2026.</p>
+  </section>
+
+  <section>
+    <h2>January to May 2026</h2>
+    <p class="intro">Two separate portfolios started with $100,000 each. Money that is not in a stock stays in the index, so the question is always whether the trades beat doing nothing.</p>
+    <div class="grid">
+      <figure><h3>Against the S&amp;P 500 (SPY)</h3><p>Fell behind in the middle of April, ahead again only from the middle of May.</p><svg viewBox="0 0 480 226" role="img" aria-label="Return of the strategy and of SPY from January to May 2026"><line class="ax" x1="34" x2="440" y1="200.0" y2="200.0"/><text class="tick" x="28" y="204.0" text-anchor="end">−10%</text><line class="ax zero" x1="34" x2="440" y1="140.6" y2="140.6"/><text class="tick" x="28" y="144.6" text-anchor="end">0%</text><line class="ax" x1="34" x2="440" y1="81.2" y2="81.2"/><text class="tick" x="28" y="85.2" text-anchor="end">+10%</text><line class="ax" x1="34" x2="440" y1="21.9" y2="21.9"/><text class="tick" x="28" y="25.9" text-anchor="end">+20%</text><text class="tick" x="34" y="220">Jan</text><text class="tick" x="118" y="220">Feb</text><text class="tick" x="194" y="220">Mar</text><text class="tick" x="278" y="220">Apr</text><text class="tick" x="359" y="220">May</text><path class="ln c2" d="M36.7 140.6L44.8 136.6L47.5 134.0L50.2 135.2L52.9 134.3L55.7 131.6L63.8 130.5L66.5 132.4L69.2 134.4L71.9 132.8L74.6 133.8L82.7 142.7L85.4 144.4L88.1 138.8L90.8 136.6L93.5 135.5L101.7 132.4L104.4 130.9L107.1 130.4L109.8 131.6L112.5 133.3L120.6 130.8L123.3 135.5L126.0 139.0L128.7 144.4L131.4 134.7L139.6 131.7L142.3 132.6L145.0 134.4L147.7 141.3L150.4 142.1L158.5 141.4L161.2 140.9L163.9 138.3L166.6 139.4L169.3 135.8L177.5 140.4L180.2 137.8L182.9 132.6L185.6 135.6L188.3 138.0L196.4 139.1L199.1 142.5L201.8 139.9L204.5 142.8L207.2 148.8L215.3 145.2L218.1 146.1L220.8 148.2L223.5 154.9L226.2 158.7L234.3 153.5L237.0 152.6L239.7 158.9L242.4 162.2L245.1 169.4L253.2 165.2L255.9 165.8L258.7 164.6L261.4 174.1L264.1 183.1L272.2 183.9L274.9 170.2L277.6 166.1L280.3 164.6L283.0 163.9L291.1 161.9L293.8 159.3L296.5 148.2L299.3 143.8L302.0 144.1L310.1 137.4L312.8 131.1L315.5 126.5L318.2 123.0L320.9 117.5L329.0 119.1L331.7 121.5L334.4 116.7L337.1 118.8L339.9 114.5L348.0 113.3L350.7 115.9L353.4 116.0L356.1 110.8L358.8 108.5L366.9 110.2L369.6 104.8L372.3 98.2L375.0 98.3L377.7 94.0L385.9 92.2L388.6 93.2L391.3 89.2L394.0 85.3L396.7 91.1L404.8 93.8L407.5 96.7L410.2 91.7L412.9 89.0L415.6 87.1L423.8 83.0L426.5 82.5"/><path class="ln c1" d="M36.7 141.2L44.8 136.1L47.5 133.8L50.2 136.6L52.9 135.0L55.7 134.2L63.8 133.9L66.5 134.4L69.2 135.6L71.9 132.2L74.6 133.9L82.7 141.3L85.4 142.7L88.1 137.0L90.8 135.1L93.5 135.2L101.7 134.4L104.4 132.8L107.1 134.9L109.8 135.5L112.5 136.8L120.6 137.3L123.3 142.9L126.0 144.2L128.7 151.1L131.4 144.2L139.6 142.9L142.3 143.7L145.0 145.8L147.7 149.5L150.4 146.4L158.5 146.1L161.2 145.5L163.9 141.3L166.6 141.2L169.3 139.1L177.5 150.8L180.2 147.2L182.9 144.5L185.6 141.9L188.3 146.2L196.4 146.8L199.1 147.6L201.8 146.3L204.5 143.9L207.2 141.5L215.3 144.1L218.1 142.8L220.8 145.4L223.5 152.9L226.2 153.9L234.3 151.3L237.0 151.0L239.7 160.2L242.4 162.2L245.1 166.1L253.2 164.1L255.9 163.4L258.7 159.9L261.4 163.5L264.1 165.3L272.2 164.1L274.9 157.4L277.6 157.5L280.3 155.1L283.0 154.4L291.1 153.0L293.8 151.4L296.5 143.9L299.3 141.2L302.0 141.9L310.1 139.0L312.8 137.1L315.5 135.6L318.2 133.7L320.9 136.7L329.0 135.1L331.7 136.2L334.4 135.2L337.1 134.3L339.9 134.6L348.0 133.4L350.7 137.4L353.4 141.6L356.1 135.1L358.8 133.0L366.9 130.8L369.6 125.5L372.3 113.7L375.0 115.3L377.7 101.2L385.9 104.3L388.6 100.5L391.3 99.6L394.0 95.4L396.7 92.9L404.8 88.8L407.5 89.7L410.2 83.7L412.9 77.6L415.6 56.3L423.8 55.7L426.5 56.3L429.2 55.2"/><text class="val" x="435" y="60.2">+14.4</text><text class="val" x="435" y="87.5">+9.8</text></svg></figure>
+      <figure><h3>Against the Nasdaq 100 (QQQ)</h3><p>Ahead from February to April, almost level at the end.</p><svg viewBox="0 0 480 226" role="img" aria-label="Return of the strategy and of QQQ from January to May 2026"><line class="ax" x1="34" x2="440" y1="200.0" y2="200.0"/><text class="tick" x="28" y="204.0" text-anchor="end">−10%</text><line class="ax zero" x1="34" x2="440" y1="140.6" y2="140.6"/><text class="tick" x="28" y="144.6" text-anchor="end">0%</text><line class="ax" x1="34" x2="440" y1="81.2" y2="81.2"/><text class="tick" x="28" y="85.2" text-anchor="end">+10%</text><line class="ax" x1="34" x2="440" y1="21.9" y2="21.9"/><text class="tick" x="28" y="25.9" text-anchor="end">+20%</text><text class="tick" x="34" y="220">Jan</text><text class="tick" x="118" y="220">Feb</text><text class="tick" x="194" y="220">Mar</text><text class="tick" x="278" y="220">Apr</text><text class="tick" x="359" y="220">May</text><path class="ln c2" d="M36.7 140.5L44.8 135.6L47.5 131.2L50.2 130.8L52.9 132.4L55.7 128.8L63.8 127.9L66.5 129.0L69.2 134.4L71.9 132.6L74.6 134.0L82.7 142.7L85.4 144.9L88.1 137.7L90.8 134.0L93.5 131.5L101.7 128.3L104.4 123.5L107.1 121.6L109.8 125.7L112.5 132.0L120.6 129.2L123.3 137.7L126.0 148.9L128.7 155.4L131.4 144.0L139.6 140.0L142.3 142.3L145.0 142.3L147.7 151.4L150.4 151.7L158.5 152.1L161.2 151.9L163.9 148.2L166.6 150.1L169.3 145.4L177.5 150.8L180.2 146.6L182.9 139.1L185.6 144.4L188.3 146.4L196.4 146.4L199.1 151.0L201.8 143.8L204.5 146.5L207.2 153.4L215.3 146.2L218.1 146.2L220.8 147.2L223.5 155.1L226.2 159.3L234.3 153.2L237.0 151.3L239.7 158.1L242.4 161.2L245.1 170.5L253.2 165.6L255.9 168.8L258.7 167.0L261.4 178.7L264.1 190.0L272.2 192.5L274.9 177.5L277.6 169.7L280.3 168.1L283.0 167.2L291.1 164.7L293.8 161.4L296.5 148.8L299.3 144.5L302.0 142.6L310.1 136.1L312.8 125.8L315.5 117.4L318.2 114.7L320.9 107.8L329.0 109.0L331.7 109.6L334.4 101.7L337.1 102.9L339.9 91.6L348.0 92.1L350.7 97.0L353.4 94.2L356.1 88.0L358.8 82.1L366.9 82.3L369.6 73.5L372.3 62.1L375.0 58.7L377.7 47.3L385.9 44.6L388.6 48.4L391.3 41.6L394.0 38.9L396.7 47.9L404.8 51.5L407.5 53.3L410.2 45.0L412.9 42.1L415.6 39.7L423.8 29.9L426.5 27.8"/><path class="ln c1" d="M36.7 141.3L44.8 134.7L47.5 131.3L50.2 132.4L52.9 133.9L55.7 132.1L63.8 130.8L66.5 130.8L69.2 130.5L71.9 125.8L74.6 126.9L82.7 136.0L85.4 137.8L88.1 130.8L90.8 131.1L93.5 130.4L101.7 131.9L104.4 131.5L107.1 139.0L109.8 140.6L112.5 138.5L120.6 144.1L123.3 142.2L126.0 136.9L128.7 144.4L131.4 136.5L139.6 132.7L142.3 126.6L145.0 127.5L147.7 132.4L150.4 126.6L158.5 129.8L161.2 129.6L163.9 120.9L166.6 121.3L169.3 120.0L177.5 135.7L180.2 124.9L182.9 114.1L185.6 106.1L188.3 110.7L196.4 110.0L199.1 117.7L201.8 114.7L204.5 114.9L207.2 118.9L215.3 116.8L218.1 119.4L220.8 116.8L223.5 129.6L226.2 129.8L234.3 124.8L237.0 123.6L239.7 132.4L242.4 135.5L245.1 142.2L253.2 137.9L255.9 137.7L258.7 128.8L261.4 137.5L264.1 143.6L272.2 145.0L274.9 134.2L277.6 130.8L280.3 127.6L283.0 126.7L291.1 124.8L293.8 123.5L296.5 113.3L299.3 109.6L302.0 111.0L310.1 108.4L312.8 105.5L315.5 103.3L318.2 96.4L320.9 104.8L329.0 101.5L331.7 100.5L334.4 99.0L337.1 102.0L339.9 102.4L348.0 96.8L350.7 95.9L353.4 91.8L356.1 91.6L358.8 77.8L366.9 76.2L369.6 65.9L372.3 58.1L375.0 47.8L377.7 28.0L385.9 31.6L388.6 37.6L391.3 36.7L394.0 32.7L396.7 30.6L404.8 24.5L407.5 24.9L410.2 25.4L412.9 23.1L415.6 23.8L423.8 23.5L426.5 23.1L429.2 20.0"/><text class="val" x="435" y="20.9">+20.4</text><text class="val" x="435" y="36.9">+19.0</text></svg></figure>
     </div>
-  </nav>
+    <ul class="key"><li><i class="blue"></i>strategy</li><li><i class="orange"></i>holding the index</li></ul>
+    <div class="scroll"><table><thead><tr><th></th><th class=r>SPY portfolio</th><th class=r>SPY</th><th class=r>QQQ portfolio</th><th class=r>QQQ</th></tr></thead><tbody><tr><td>Return</td><td class=r><b>+14.43%</b></td><td class=r>+9.83%</td><td class=r><b>+20.39%</b></td><td class=r>+18.97%</td></tr><tr><td>Sharpe ratio</td><td class=r>2.53</td><td class=r>1.82</td><td class=r>2.81</td><td class=r>2.51</td></tr><tr><td>Largest drop</td><td class=r>−5.68%</td><td class=r></td><td class=r>−6.59%</td><td class=r></td></tr><tr><td>Trades won</td><td class=r>61.5% of 65</td><td class=r></td><td class=r>63.1% of 65</td><td class=r></td></tr><tr><td>Trading costs paid</td><td class=r>$1,577</td><td class=r></td><td class=r>$2,652</td><td class=r></td></tr></tbody></table></div>
+    <p class="intro">Returns are after commissions, SEC fees and 0.05% slippage on every order. The lines were traced from the original result plots.</p>
+  </section>
 
-  <div class="wrap">
-    <!-- HERO -->
-    <header class="hero">
-      <span class="eyebrow"><span class="d"></span>Paused since December 2026 · ran on IBKR paper</span>
-      <h1>Quantitative Trading System</h1>
-      <p class="lede">
-        <em>Information-Diffusion-Lag</em> — a rule-based event strategy that exploits a simple asymmetry:
-        when a <strong>Polymarket</strong> prediction market snaps on a catalyst (say, an earnings beat),
-        the mapped stock often re-prices <em>more slowly</em>. The policy is optimized with the
-        <em>Cross-Entropy Method</em>, validated on a leakage-safe held-out test window, sized with
-        half-Kelly, and it ran hourly against a real IBKR paper account until December 2026.
-      </p>
-      <div class="tags">
-        <span class="tag">Python · asyncio</span>
-        <span class="tag">Cross-Entropy Method</span>
-        <span class="tag">Leakage-safe test</span>
-        <span class="tag">Half-Kelly sizing</span>
-        <span class="tag">Interactive Brokers</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">Polymarket + LLM mapping</span>
-        <span class="tag">FastAPI dashboard</span>
-      </div>
+  <section class="text">
+    <h2>From an event to a trade</h2>
+    <ol class="steps">
+      <li><b>Read the odds.</b> New Polymarket events about the economy and companies are followed from the day they appear.</li>
+      <li><b>Find who is exposed.</b> A language model names the US stocks the event could move, and how strongly. Weak links are dropped.</li>
+      <li><b>Wait for confidence.</b> A stock is bought only after the probability passes a threshold, and not if the price has already run.</li>
+      <li><b>Size the position.</b> Half of the Kelly formula, estimated from the wins and losses so far.</li>
+      <li><b>Leave early.</b> Sell one day before the event is decided, or sooner if the odds fall back.</li>
+      <li><b>Return to the index.</b> Each trade is therefore four orders, and all four are charged.</li>
+    </ol>
+    <p>The language model never predicts a return. The thresholds are found by a search called the cross-entropy method: it tries many rule sets on past events, keeps the best, and tries again around them. The score is the Sharpe ratio, minus 0.30 times the largest drop, minus 2.0 times the share of trades that earned less than three times their cost.</p>
+    <p>The search saw 430 candidates from the training period. The test period had 687. Price and probability paths are cut at the boundary, so a rule cannot learn from what came later.</p>
+  </section>
 
-      <!-- KPI strip — real leakage-safe test results (T1+T3, Jan–May 2026) -->
-      <div class="kpis">
-        <div class="kpi"><div class="k">Test return · SPY</div><div class="v up">+14.43%</div><div class="s">vs SPY B&amp;H +9.83%</div></div>
-        <div class="kpi"><div class="k">Test return · QQQ</div><div class="v up">+20.39%</div><div class="s">vs QQQ B&amp;H +18.97%</div></div>
-        <div class="kpi"><div class="k">Excess</div><div class="v up">+4.60 / +1.42 pp</div><div class="s">SPY / QQQ</div></div>
-        <div class="kpi"><div class="k">Sharpe</div><div class="v">2.53 / 2.81</div><div class="s">vs 1.82 / 2.51</div></div>
-        <div class="kpi"><div class="k">Max drawdown</div><div class="v">−5.68 / −6.59%</div><div class="s">SPY / QQQ</div></div>
-        <div class="kpi"><div class="k">Test trades</div><div class="v">130</div><div class="s">65 per universe · net of costs</div></div>
-      </div>
-      <p class="caption">Terminal, leakage-safe <b>test-window</b> results (Jan–May 2026) for the selected <span class="num">T1+T3</span> policy, optimized independently against SPY and QQQ. 687 test / 430 train candidates; win rate 61.5% / 63.1%. All returns net of IB commissions, SEC fees, and 5&nbsp;bp slippage. &mdash; <a href="strategy.html" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600;text-decoration:none">Read the full strategy report&nbsp;↗</a></p>
-      <div class="feat-acts" style="margin-top:20px">
-        <a href="strategy.html" class="btn primary" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:11px;font-weight:600;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 24px -9px rgba(109,94,252,.6)"><i data-lucide="presentation" style="width:16px;height:16px"></i> Full strategy report (9 panels)</a>
-      </div>
-    </header>
-
-    <!-- WHAT WE BUILT -->
-    <div class="sec">
-      <div class="kick">What it does</div>
-      <h2>The edge, and how it's turned into a policy</h2>
-      <p>Three moving parts: read the prediction-market signal, decide with an optimized rule set, and execute + risk-manage on a real broker.</p>
-    </div>
-    <div class="grid g3">
-      <div class="card">
-        <h3><span class="ic"><i data-lucide="git-branch" style="width:16px;height:16px"></i></span>The thesis</h3>
-        <p>A daily LLM pass scans Polymarket, classifies event markets, and maps each to the stocks it should move. When a market's implied probability holds high and rises on a catalyst, the linked equity frequently lags.</p>
-        <p>The strategy enters the <span class="term">stock</span> on a strong, sustained probability and exits on an ATR trailing stop, a profit-lock, probability invalidation, or the market's resolution.</p>
-      </div>
-      <div class="card">
-        <h3><span class="ic"><i data-lucide="cpu" style="width:16px;height:16px"></i></span>CEM optimization</h3>
-        <p>The rules are hard IF/THEN thresholds — not differentiable, so no gradient descent. The <span class="term">Cross-Entropy Method</span> samples many random policy vectors, simulates the whole portfolio for each, keeps the elite performers, and re-fits toward them until it converges.</p>
-        <p>The objective is friction-aware:</p>
-        <span class="formula">S = Sharpe − 0.30 × MaxDD − 2.0 × FFR</span>
-      </div>
-      <div class="card">
-        <h3><span class="ic"><i data-lucide="shield-check" style="width:16px;height:16px"></i></span>Honest validation</h3>
-        <p><span class="term">Leakage-safe split</span>: every candidate is built point-in-time, only after a live event clears the oracle gate. Price and probability paths are clipped at each evaluation boundary, and the reported numbers come from a held-out test window (687 test vs 430 train) the optimizer never saw.</p>
-        <p><span class="term">Half-Kelly</span> sizing (T3) scales each position by the rolling empirical win-rate and payoff ratio, using a fractional Kelly multiplier to limit variance.</p>
-      </div>
-    </div>
-
-    <!-- TIERS -->
-    <div class="sec">
-      <div class="kick">The stack</div>
-      <h2>Four tiers — and why T1+T3 was selected</h2>
-      <p>Each tier is an optional guardrail on the base policy. Across the full comparison, <span class="num">T1+T3</span> was the only configuration that beat <em>both</em> matched benchmarks (SPY and QQQ) and carried the strongest combined Sharpe — so it's the selected policy. The four tiers:</p>
-    </div>
-    <div class="tiers">
-      <div class="tier"><div class="b">T1</div><div class="t">Friction penalty</div><div class="x">A realized transaction-cost penalty inside the CEM fitness, so policies that only look good before costs get rejected.</div></div>
-      <div class="tier"><div class="b">T2</div><div class="t">Walk-forward</div><div class="x">Expanding out-of-sample folds — fit up to a cutoff, test on the next unseen window. "Keep walking forward" live.</div></div>
-      <div class="tier"><div class="b">T3</div><div class="t">Half-Kelly</div><div class="x">Growth-optimal bet sizing, halved for a smoother ride, from fully-net historical trades.</div></div>
-      <div class="tier"><div class="b">T4</div><div class="t">Event priority</div><div class="x">An allocation mode that prioritizes event-driven positions over the passive benchmark when deploying capital.</div></div>
-    </div>
-
-    <!-- DASHBOARD -->
-    <div class="sec">
-      <div class="kick">The system at work</div>
-      <h2>Operations dashboard</h2>
-      <p>A read-only FastAPI dashboard ran next to the trader on my home server. It showed NAV vs. passive, allocation, per-position probability &amp; stock run-up since T0, half-Kelly sizing, real IB commission + slippage, the walk-forward folds, and the tracked-market watchlist. The trader and the dashboard have been switched off since December 2026.</p>
-    </div>
-  </div>
-
-  <footer>
-    <span>&copy; 2026 <a href="/">Liran Attar</a> · Quantitative Trading System</span>
-  </footer>
-
-  <script>lucide.createIcons();</script>
+  <section class="text">
+    <h2>How much to believe</h2>
+    <p>Several versions were tested on the same five months, and the one shown above was chosen after comparing them. That makes its numbers look better than they would on new data. In the S&amp;P portfolio most of the lead also came in the last weeks.</p>
+    <p>An earlier version, with every rule switched on, went through five periods in a row, tuned again before each one. It beat SPY in three of them.</p>
+    <div class="scroll"><table><thead><tr><th>Period</th><th class=r>Strategy</th><th class=r>SPY</th><th class=r>Difference</th><th class=r>Largest drop</th><th class=r>Trades</th></tr></thead><tbody><tr><td>Apr 2025 to Jul 2025</td><td class=r>+11.8%</td><td class=r>+14.8%</td><td class=r>−3.0%</td><td class=r>−2.6%</td><td class=r>9</td></tr><tr><td>Jul 2025 to Oct 2025</td><td class=r>+13.2%</td><td class=r>+8.1%</td><td class=r>+5.1%</td><td class=r>−3.5%</td><td class=r>54</td></tr><tr><td>Oct 2025 to Jan 2026</td><td class=r>+8.1%</td><td class=r>+1.1%</td><td class=r>+6.9%</td><td class=r>−6.6%</td><td class=r>95</td></tr><tr><td>Jan 2026 to Apr 2026</td><td class=r>−3.7%</td><td class=r>+2.5%</td><td class=r>−6.2%</td><td class=r>−10.5%</td><td class=r>128</td></tr><tr><td>Apr 2026 to Jun 2026</td><td class=r>+21.0%</td><td class=r>+4.2%</td><td class=r>+16.8%</td><td class=r>−3.6%</td><td class=r>45</td></tr><tr><td><b>All five</b></td><td class=r><b>+59.5%</b></td><td class=r>+34.1%</td><td class=r>+25.5%</td><td class=r>−10.5%</td><td class=r>331</td></tr></tbody></table></div>
+    <p>It finished well ahead, but most of that came from the last period, which was only six weeks long. This is a research project, not investment advice.</p>
+  </section>
+</main>
+<footer><a href="/">Back to the home page</a></footer>
 </body>
 </html>

@@ -9,8 +9,8 @@ Welcome to my developer portfolio! This repository is organized as a multi-proje
 |-- assets/      # Shared style (site.css, and study.css for the two research pages), strip.js for the NBA study, images
 |-- nba/         # "Who opened the shot?": three real plays, the charts and the players of the NBA study
 |-- polymarket/  # "Cliques, not networks": the contract graph and the results of the graph-network study
-|-- trading/     # Information-Diffusion-Lag case study and strategy report (paused since December 2026)
-|-- gps/         # Visual GPS Localization project (all original files)
+|-- trading/     # Information-Diffusion-Lag case study (paused since December 2026)
+|-- gps/         # Visual geo-localization case study, plus the original images
 |-- CNAME        # Custom domain for GitHub Pages
 ```
 
